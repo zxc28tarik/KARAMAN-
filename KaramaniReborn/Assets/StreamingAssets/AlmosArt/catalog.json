@@ -1,0 +1,434 @@
+{
+  "sheets": [
+    {
+      "id": "a01",
+      "file": "a01.png",
+      "title": "Ana görünüş",
+      "status": "Kaynak kataloğu",
+      "sha256": "51beb6af8b2bf8e10e2ddbb16b66fe5e17cd2dd3b09aa4157c7ab94e21c75451",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_932fa39d-7d09-4048-8534-e757c203b21d_0.png",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "a02",
+      "file": "a02.png",
+      "title": "Bekleme",
+      "status": "Animasyon atlası",
+      "sha256": "094132f8f66964a383c9b5dc316e5667832750fd6a28e063ab08b91d882c5faf",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_dcdcb2b0-691a-46fb-93e2-12813889f974_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a03",
+      "file": "a03.png",
+      "title": "Yürüme",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "812d19dc24c71c7c740b570162750192b3fa9d26106de90922e785db5bc37b2f",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_badfb8a8-ce95-481a-b825-0400c02a6c6b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a04",
+      "file": "a04.png",
+      "title": "Koşudan duruş",
+      "status": "Animasyon atlası",
+      "sha256": "fb056288d8eacc25fef279f6263f0033844373e9e7c179ee1d0a3534149a05f6",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_f63a974b-d49d-4597-be53-df113b8faa1b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a05",
+      "file": "a05.png",
+      "title": "Dövüş beklemesi",
+      "status": "Animasyon atlası",
+      "sha256": "dfa793fbed855159967403aa55639203e72472bc66e4195c7e0105c2fd29d9fd",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_654cc25e-68ad-4467-b694-60f1f4adc00b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a06",
+      "file": "a06.png",
+      "title": "Sıçrama hazırlığı",
+      "status": "Animasyon atlası",
+      "sha256": "366304e8d7c1f451ee35b12218d45adc4f09e97a16a0b4db3e85e492e4501d2d",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_0bff6c8e-f6e0-4240-9020-d56f1d329957_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a07",
+      "file": "a07.png",
+      "title": "Koşu",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "520048f4133b9c6d3b718195398fccf75d57e82f30a20b2f7fddfbaacccf102f",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_16f71308-d4a8-4a26-83aa-bb70c7f81ebf_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a08",
+      "file": "a08.png",
+      "title": "Havada hareket A",
+      "status": "Animasyon atlası",
+      "sha256": "550085f2d6fa98b72355fe97dbc71b075ccb5659401f206b388602e931ed44d4",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_2b02bf73-c22c-4352-8116-1f638b10220e_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a09",
+      "file": "a09.png",
+      "title": "Yukarı uzanmalı sıçrama B",
+      "status": "Animasyon atlası",
+      "sha256": "b5b27111cb9aa4615255f3d37c9ce03d2c1af7fb9419ab688fa6d8b960d5cd7d",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_2f49834e-1a96-4307-9722-46043830f6ef_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a10",
+      "file": "a10.png",
+      "title": "Normal iniş",
+      "status": "Animasyon atlası",
+      "sha256": "7135e177eadaba5f4549dec654e2f9fa6fdb38853d5e9020e271f4561642806e",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_7f2ecc66-eeda-4686-bef5-5b0c8742587b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a11",
+      "file": "a11.png",
+      "title": "Kenara tutunma",
+      "status": "Birleşik taş/ip · kaynak kataloğunda korunur",
+      "sha256": "a424713f8ddf7e89422cefd15ce680aa67fa54b3c0b7b5faac70cdfab67a82e6",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_04c4bd3c-a9e6-40ae-b75b-3434cb0ed141_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a12",
+      "file": "a12.png",
+      "title": "Asılı kalma",
+      "status": "Birleşik taş/ip · kaynak kataloğunda korunur",
+      "sha256": "87d8f98f9edd7928da368e382113b3032ddcfaf89134b3101ff5bd72d332d4fe",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_988a575d-5269-472c-9436-85f7218da1d8_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a13",
+      "file": "a13.png",
+      "title": "Kenara çıkma",
+      "status": "Birleşik taş/ip · kaynak kataloğunda korunur",
+      "sha256": "4d51d33748917b5f82dcf9ebbfdbef86ed9cd5bba3e90a572b0f91a4ddd55d15",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_529bf08e-7f36-4290-9dc6-1da9a7ebbeb4_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a14",
+      "file": "a14.png",
+      "title": "Sert iniş",
+      "status": "Animasyon atlası",
+      "sha256": "31bf8a9f198dafb5dbf7a50bcfb3cfccf69ee5876e194ccd72898c134cc720d2",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_1e510904-b556-4d20-936d-3de0a034a5b8_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a15",
+      "file": "a15.png",
+      "title": "Alçak ileri kaçış",
+      "status": "Animasyon atlası",
+      "sha256": "1b61273f05c0ffa205d2552908ba713f37bddaa352f24d34eb230061d1f6440e",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_42f622fb-888f-4b07-acc6-4c94714ff336_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a16",
+      "file": "a16.png",
+      "title": "Korunma",
+      "status": "Animasyon atlası",
+      "sha256": "f56221a34bc6e7511c89f7d2495bf23bc8a46ae25dd4d71f45d60aa5061f42b3",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_6cbf6abc-3a57-49d3-8f4d-9d76df0859ec_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a17",
+      "file": "a17.png",
+      "title": "Geri sıçrayış",
+      "status": "Animasyon atlası",
+      "sha256": "69339fd9eee0fc4053ada7e68cca024834c35bee72d48cf3f5d784a77a9e54a9",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_dd5734e9-ad66-40fa-9eda-36a1b4106f5d_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a18",
+      "file": "a18.png",
+      "title": "Savuşturma",
+      "status": "Animasyon atlası",
+      "sha256": "020b3d01c742cf9a6cd00eb41cef2e614049fb18210d110c9ad467067d8528ed",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_4961ea9f-9913-41f6-874c-0f41d3e1951d_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a19",
+      "file": "a19.png",
+      "title": "Savunmada darbe",
+      "status": "Animasyon atlası",
+      "sha256": "52d5c9af1adf3181e6475159b40594974789014ca3cfef1d7ca6dc51687c484e",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_8e79d85d-b71c-4c32-a18f-6d3d0429d001_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a20",
+      "file": "a20.png",
+      "title": "Hafif saldırı 1",
+      "status": "Animasyon atlası",
+      "sha256": "b4ce3a46e15a160daab77c59b08ab928ef22b6ddd636761be058eddb130068f1",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_010b9242-f2f3-4feb-99ae-84a51b8a1a2d_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a21",
+      "file": "a21.png",
+      "title": "Hafif saldırı 2",
+      "status": "Animasyon atlası",
+      "sha256": "8c4ba521555525193735e858b168b75478825506cce366e9bd760d02f94fbd7e",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_451b507b-492f-4f99-a067-54d6255e2e10_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a22",
+      "file": "a22.png",
+      "title": "Hafif saldırı 3",
+      "status": "Animasyon atlası",
+      "sha256": "6f4b593d851e893b7b19776f886647c85867f961c03ef3881ab4b775050a05c7",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_a0ddd110-d75e-4828-9fbe-97afb9fa4d07_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a23",
+      "file": "a23.png",
+      "title": "Hava saldırısı",
+      "status": "Animasyon atlası",
+      "sha256": "b315e596d97fb084bcec979d47d7e94b7014f237131989977ad8208e37bd2ef7",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_b804494f-5057-44dc-8330-91f47a0fc63b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a24",
+      "file": "a24.png",
+      "title": "Hasar alma",
+      "status": "Animasyon atlası",
+      "sha256": "68e866a476aaf7983d156c7cab99ef92741c953a0f6ef16e2d3ac98c41034bf1",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_fad929ea-298c-41e4-84b0-ad3d1f0d0093_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a25",
+      "file": "a25.png",
+      "title": "Yere savrulma",
+      "status": "Animasyon atlası",
+      "sha256": "c15d57da7f5d78eeed6766d43dc8d6a3dd9656a9b19b86ad871bdfd8ed574a05",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_5c49fec3-da28-4c68-824d-722aaff54cc3_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a26",
+      "file": "a26.png",
+      "title": "Yerden kalkma",
+      "status": "Animasyon atlası",
+      "sha256": "970de2fb8435474d1bc1b49b7637feb7148d169beac8e563f4791cb4fd2d7d32",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_74d11e7f-8328-4cb9-bbf8-7b2a40ba12a0_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a27",
+      "file": "a27.png",
+      "title": "İnceleme",
+      "status": "Animasyon atlası",
+      "sha256": "ebd75c2af037f3e395a0f7d0ca30fcd30c96e803b31651873fca1e4faca67c15",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_320456c4-9b07-4ffc-9ec3-00d75d4bece9_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a28",
+      "file": "a28.png",
+      "title": "Ölüm",
+      "status": "Animasyon atlası",
+      "sha256": "1b29a1090ff4f23878d4469a2269279316220633f18fa1ff71333c628457cbf1",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_56cd6896-1e95-4912-8ad5-baba247f430b_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "a29",
+      "file": "a29.png",
+      "title": "Etkileşim",
+      "status": "Animasyon atlası",
+      "sha256": "16a6a90cd341f222f5d0017b6984d3c06708508f5e5de25ba248c54a77e42cb6",
+      "source": "Docs/references/meshy/incoming/20261016-202144/sources/image_1f568d31-3f4d-46ac-84c3-c3c7e2c0c6f9_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b01",
+      "file": "b01.png",
+      "title": "Çömelme ve yere uzanarak inceleme",
+      "status": "Kaynak kataloğu",
+      "sha256": "5886dbc9530494e443ba9a78357a5d9bb900fad7973e4bdce221dc0e48b82f40",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_94ec1a1c-9dfb-4380-b9a3-ff8f98ace8e0_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b02",
+      "file": "b02.png",
+      "title": "Alçak ilerleme/çömelerek hareket",
+      "status": "Kaynak kataloğu",
+      "sha256": "67be26eb332b7f56da1c33ee978718d4004f9938bfa2860b8e775dcb43995d1f",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_9c843687-fe9e-46a8-8c3d-3dc844ccdb33_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b03",
+      "file": "b03.png",
+      "title": "Kırmızı izli ileri el salımı/atılış",
+      "status": "BOŞTA · Kullanıcı talimatı",
+      "sha256": "3c06795125bed1edaa5e0e494e0870676b25039719b7f53c177ee50d010ee079",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_56989f29-91ef-47de-a828-6176ae800a57_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b04",
+      "file": "b04.png",
+      "title": "Gövdeyi saran kırmızı aura",
+      "status": "BOŞTA · Kullanıcı talimatı",
+      "sha256": "3caf2f128fe4319c04e8a76c9b8ebb7e63e31dd556ddb1b7f5a951b114e5e57d",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_7a2648a9-f6ff-4f8f-be5f-0c07522f5249_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b05",
+      "file": "b05.png",
+      "title": "İpe tırmanış",
+      "status": "Birleşik taş/ip · kaynak kataloğunda korunur",
+      "sha256": "07f5cfa1d19bc9ebe94dbb7ba05b899b3f63940e7881c942717998a6d2132e22",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_03993e69-923b-400a-b45b-4d3ce17589cb_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b06",
+      "file": "b06.png",
+      "title": "Yürüyüş adayı 06",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "078cedb1c1ed285e0e74f67c1354588dcd1c7ddc20473828087e8bc765e2913c",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_406732f6-9925-462d-8a54-6d6bc664b7a2_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b07",
+      "file": "b07.png",
+      "title": "Yürüyüş adayı 07",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "6529d008d6f496b7b043bee350908ee9cc0427c4b7719b1c0af7eb26f5969a96",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_413e67fc-3fb6-4b00-bfb7-38e93ade8da2_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b08",
+      "file": "b08.png",
+      "title": "Yürüyüş adayı 08",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "b9d60e8816493a8bc23e41ac851303882c874b6bd5e9cfbada4200ab9f4fc19d",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_d41936ba-ed64-48e3-9783-f6755fa1a3da_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b09",
+      "file": "b09.png",
+      "title": "Yürüyüş adayı 09",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "967c72a41d58b8a9c8c253c79edbbcda2e03394b1b7054ed9a3ece5ca9ccc931",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_ee00cbc8-4c81-48e4-b2ff-f647b99a1965_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b10",
+      "file": "b10.png",
+      "title": "Yürüyüş adayı 10",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "1da65bf3d88c7932da15b5a67534cb22c91c486c7765c270615e3c507b6dfcfd",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_ff5c106a-ba8d-482b-ad01-457d5c4e50fa_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b11",
+      "file": "b11.png",
+      "title": "Yürüyüş adayı 11",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "23e1a4f0e66a9210632b418e96ed03e6d89d2ff681772c80a35b2100dcf3d90e",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_81238fd0-7eca-40e1-a29f-ba6da416b471_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b12",
+      "file": "b12.png",
+      "title": "Yürüyüş adayı 12",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "a22c72636ebbc88ce738e795314e8fe88e562264f459b485f2c7006a515e5843",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_91b4f348-1672-4818-89bf-fea9493244e2_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b13",
+      "file": "b13.png",
+      "title": "Yürüyüş adayı 13",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "3a517139d0734922ccdce0b6bd968d419d2a85f8cf7c4ee073968d340f24369c",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_0044e106-840e-4af8-9915-44e4df5664de_0.png",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "id": "b14",
+      "file": "b14.png",
+      "title": "Yürüyüş adayı 14",
+      "status": "Süzülme seçildi · hareket olarak kullanılmaz",
+      "sha256": "d9fd780a5e3f72f072289aec935d542aa76af6521bf31b136cbfaa5e80d670e6",
+      "source": "Docs/references/meshy/incoming/20261017-001130/sources/image_7b64f2be-15e1-43c5-af98-0706e4d254bf_0.png",
+      "width": 1536,
+      "height": 864
+    }
+  ]
+}

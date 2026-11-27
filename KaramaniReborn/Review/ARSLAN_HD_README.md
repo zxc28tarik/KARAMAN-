@@ -1,0 +1,9 @@
+# Arslan HD — aktarım 01 (aday)
+27 Kasım 2026 kaynak projesi esas alındı. Build dizinindeki eski EXE değiştirilmedi; bu paket kaynak projesi içindir.
+
+12 hareket, 70 atlas hücresi. İki yürüyüş saydam PNG kaynaklarından, kalan 10 hareket mevcut GIF önizlemelerinden arka plan ayırarak üretildi. 50 PPU, ortak sabit atlas hücresi ve ayak dayanağı; her klip içinde ölçek sabit. Kaynak dosya eşlemesi ve SHA256 değerleri `arslan-import-manifest.json` içinde. Diğer karakterlerin atlaslarına ve savaş değerlerine dokunulmadı. Arslan için evre 2 bekleme/yürüme/hasar ve yardımcı durumlar `_burn` kliplerini seçer; yanma geçişi `ignite`, saldırılar mevcut adlarıyla seçilir. 20 yardımcı klip kendi çizimlerinden ödünç alınan görsel pozlardır, yeni çizimler değildir.
+
+Sınırlamalar: İkinci evre dürtüşü ve sancak dikme için ayrı alevli kaynak mevcut olmadığından normal sancak klipleri kullanılıyor. Ayrı alev savuruş katmanları ve düşen sancak nesnesi bu aşamada entegre edilmedi. GIF'ler 224 piksel önizlemedir; yüksek çözünürlüklü orijinaller mevcut pakette yok. Yürüyüş kaynak kaydı 'aday' durumundadır. Silah ucu işaretleri yaklaşık; düşman saldırı hasarı mevcut EnemyBrain/EnemyProfile üzerinden devam eder. Görsel boy ve ayak referansı elle seçilmiştir; temas kareleri saldırı hazırlık süresine hizalandı, Unity'de gözle doğrulama gereklidir.
+
+## Test
+Unity editörü bu çalışma ortamında yoktur. Atlas boyutu, kare sınırları, klip aralıkları ve zamanlama Python ile denetlendi. Unity tarafında `Karamani/Animation/Verify Arslan HD` menüsü veya batchmode `-executeMethod KaramaniReborn.Editor.ArslanHdTests.Run` ile test çalıştırılabilir. Test ayrıca düşman doğrulama grubuna eklendi. Windows derlemek için mevcut `BUILD_WINDOWS.ps1` kullanılır. Orijinal ZIP yedek olarak kalır. Geri alma: yeni arslan.png/json (+meta), ArslanHdTests.cs (+meta), import betiği ve Review çıktılarını sil; PixelCharacter.cs ve EnemyTests.cs'yi orijinal paketten geri al.

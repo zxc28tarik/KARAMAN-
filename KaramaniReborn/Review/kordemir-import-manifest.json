@@ -1,0 +1,65 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/40.gif",
+    "frames": 4,
+    "source_sha256": "972e3a719257e10629cc9612c85d5ce1c904fc0369f5e6a08c875ebfcfcc4222",
+    "contact_frame": null
+  },
+  {
+    "clip": "walk",
+    "source": "duzeltme-01/kor-demir-dik-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "482d5d0310eba7b039011266047e7003e5656eead9f2a995aa3d808b9d53acd6",
+    "contact_frame": null
+  },
+  {
+    "clip": "axe",
+    "source": "duzeltme-04/kor-demir-balta-indirme.gif",
+    "frames": 8,
+    "source_sha256": "afface074a4b36e79c130338b275affdd6645e9e65777fa2b0358362165926f3",
+    "contact_frame": 5
+  },
+  {
+    "clip": "hook",
+    "source": "duzeltme-03/kor-demir-kanca.gif",
+    "frames": 7,
+    "source_sha256": "7f48093ddc167b43b8bd9ec32ea3896d9be2e5dda18a180e6187ab61a6340a96",
+    "contact_frame": 3
+  },
+  {
+    "clip": "grenade",
+    "source": "duzeltme-01/kor-demir-humbara.gif",
+    "frames": 6,
+    "source_sha256": "c51c00bb62f2a1d77d4d49159091382f5b1b48f816eceba100526d82906718bc",
+    "contact_frame": 3
+  },
+  {
+    "clip": "oil",
+    "source": "duzeltme-01/kor-demir-yag-kabi.gif",
+    "frames": 6,
+    "source_sha256": "29f3b5c091beb86c2abdb64531127db3859106e885cbf3e48e3ed5a101a1cf02",
+    "contact_frame": 4
+  },
+  {
+    "clip": "ignite",
+    "source": "duzeltme-02/kor-demir-ates-pozu.gif",
+    "frames": 7,
+    "source_sha256": "5b92b324ccc3a80facd8e1d69794f4950f22588149e557de4d4ef4875bded6af",
+    "contact_frame": 5
+  },
+  {
+    "clip": "hurt",
+    "source": "duzeltme-02/kor-demir-hasar-toparlanma.gif",
+    "frames": 4,
+    "source_sha256": "7654806ddbdb9a9639c19693f73176aba6e1106c164e5c6b0393ccab329408c8",
+    "contact_frame": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-03/kor-demir-dusus.gif",
+    "frames": 6,
+    "source_sha256": "8056569e9bf41e26ba3d68f0ebf1eea25b191746903217f1631490df1ec14295",
+    "contact_frame": null
+  }
+]

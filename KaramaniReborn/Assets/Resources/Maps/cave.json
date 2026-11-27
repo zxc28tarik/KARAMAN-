@@ -1,0 +1,332 @@
+{
+  "id": "cave",
+  "start": "r0_agiz",
+  "startAt": [3, 3],
+  "finale": "r2_taht.karadis",
+  "regions": [
+    { "name": "DERİN MAĞARALAR", "entry": "r0_agiz", "at": [3, 3] },
+    { "name": "ESKİ MADEN GALERİLERİ", "entry": "r1_giris", "at": [2.5, 3] },
+    { "name": "KEMİK TAHTI", "entry": "r2_kapi", "at": [25, 3] }
+  ],
+  "rooms": [
+    {
+      "id": "r0_agiz", "name": "Mağara Ağzı", "region": 0, "cell": [1, 2], "size": [1, 1],
+      "note": "Sisli Koru'dan giriş (sol duvar: mağara ağzı)",
+      "surfaces": [
+        { "l": -1, "r": 29.8, "y": 3 },
+        { "l": 17, "r": 21, "y": 4.6, "oneWay": true }
+      ],
+      "spawns": [ { "id": "bicakci", "role": "Bicakci", "x": 20, "y": 3 } ],
+      "exits": [ { "side": "R", "from": 3, "to": 8, "target": "r0_inler", "at": [1.5, 3] } ]
+    },
+    {
+      "id": "r0_inler", "name": "Kemik İnleri", "region": 0, "cell": [2, 2], "size": [2, 1],
+      "note": "Dövüş odası. Pusucu tavan girintisinde, Çömlekçi kaya sekisinde",
+      "surfaces": [
+        { "l": -1, "r": 58.6, "y": 3 },
+        { "l": 36, "r": 42, "y": 4.75, "oneWay": true }
+      ],
+      "spawns": [
+        { "id": "bicakci", "role": "Bicakci", "x": 18, "y": 3 },
+        { "id": "bicakci2", "role": "Bicakci", "x": 22, "y": 3 },
+        { "id": "comlekci", "role": "Comlekci", "x": 39, "y": 4.75 },
+        { "id": "pusucu", "role": "Pusucu", "x": 26, "y": 5.9, "perch": true }
+      ],
+      "exits": [
+        { "side": "L", "from": 3, "to": 8, "target": "r0_agiz", "at": [27.3, 3] },
+        { "side": "R", "from": 3, "to": 8, "target": "r0_ucurum", "at": [1.5, 3] }
+      ]
+    },
+    {
+      "id": "r0_ucurum", "name": "Uçurum", "region": 0, "cell": [4, 2], "size": [2, 1],
+      "note": "Uçurum 16-38: 4 ufalanan kaya (tek zıplama). Kayalar düşünce üstteki çift zıplamalı kaya dişleri. Düşen 25 hasar alır",
+      "surfaces": [
+        { "l": -1, "r": 16, "y": 3 },
+        { "l": 38, "r": 58.6, "y": 3 },
+        { "key": "k1", "l": 18, "r": 21, "y": 3, "oneWay": true, "crumble": true },
+        { "key": "k2", "l": 23, "r": 26, "y": 3, "oneWay": true, "crumble": true },
+        { "key": "k3", "l": 28, "r": 31, "y": 3, "oneWay": true, "crumble": true },
+        { "key": "k4", "l": 33, "r": 36, "y": 3, "oneWay": true, "crumble": true },
+        { "l": 10.5, "r": 14, "y": 4.7, "oneWay": true },
+        { "l": 13.5, "r": 17, "y": 6.4, "oneWay": true, "doubleJump": true },
+        { "l": 21.5, "r": 24.5, "y": 6.4, "oneWay": true, "doubleJump": true },
+        { "l": 29, "r": 32, "y": 6.4, "oneWay": true, "doubleJump": true },
+        { "l": 35.5, "r": 38.5, "y": 6.4, "oneWay": true, "doubleJump": true },
+        { "l": 39, "r": 43, "y": 4.7, "oneWay": true }
+      ],
+      "spawns": [ { "id": "pusucu", "role": "Pusucu", "x": 50, "y": 5.9, "perch": true } ],
+      "exits": [
+        { "side": "L", "from": 3, "to": 8, "target": "r0_inler", "at": [56.1, 3] },
+        { "side": "R", "from": 3, "to": 8, "target": "r0_kuyu", "at": [1.5, 3] }
+      ]
+    },
+    {
+      "id": "r0_kuyu", "name": "Dikey Kuyu", "region": 0, "cell": [6, 2], "size": [1, 2],
+      "note": "İp merdiveni -> iskele, zikzak çıkıntılar (1.7), tepeye çift zıplama",
+      "surfaces": [
+        { "l": -1, "r": 29.8, "y": 3 },
+        { "l": 0.6, "r": 9, "y": 13.4, "oneWay": true, "wood": true },
+        { "l": 10, "r": 14, "y": 15.1, "oneWay": true },
+        { "l": 15.5, "r": 19.5, "y": 16.8, "oneWay": true },
+        { "l": 21, "r": 25, "y": 18.5, "oneWay": true },
+        { "l": 15.5, "r": 19.5, "y": 20.2, "oneWay": true },
+        { "l": 10, "r": 14, "y": 21.9, "oneWay": true },
+        { "l": -1, "r": 9, "y": 24.6, "oneWay": true },
+        { "l": 9, "r": 19.5, "y": 24.6, "oneWay": true, "doubleJump": true },
+        { "l": 19.5, "r": 29.8, "y": 24.6, "oneWay": true }
+      ],
+      "ropes": [ { "x": 5, "bottom": 3, "top": 14.8 } ],
+      "exits": [
+        { "side": "L", "from": 3, "to": 8, "target": "r0_ucurum", "at": [56.1, 3] },
+        { "side": "R", "from": 3, "to": 8, "target": "r0_kovuk", "at": [1.5, 3] },
+        { "side": "L", "from": 24.6, "to": 29.6, "target": "r0_yoltasi", "at": [27.3, 3] },
+        { "side": "R", "from": 24.6, "to": 29.6, "target": "r0_rituel", "at": [1.5, 3] }
+      ]
+    },
+    {
+      "id": "r0_kovuk", "name": "Kemik Kovuğu", "region": 0, "cell": [7, 2], "size": [1, 1], "loot": true, "lootAt": [24, 3],
+      "note": "Çıkmaz yan oda: ganimeti Kaba bekler",
+      "surfaces": [
+        { "l": -1, "r": 29.8, "y": 3 },
+        { "l": 8, "r": 12, "y": 4.75, "oneWay": true }
+      ],
+      "spawns": [ { "id": "kaba", "role": "Kaba", "x": 16, "y": 3 } ],
+      "exits": [ { "side": "L", "from": 3, "to": 8, "target": "r0_kuyu", "at": [27.3, 3] } ]
+    },
+    {
+      "id": "r0_yoltasi", "name": "Yol Taşı", "region": 0, "cell": [5, 3], "size": [1, 1], "shrine": true, "rest": [13, 3],
+      "note": "Bekçiden önce dinlenme",
+      "surfaces": [ { "l": -1, "r": 29.8, "y": 3 } ],
+      "exits": [ { "side": "R", "from": 3, "to": 8, "target": "r0_kuyu", "at": [1.5, 24.6] } ]
+    },
+    {
+      "id": "r0_rituel", "name": "Ritüel Odası", "region": 0, "cell": [7, 3], "size": [2, 1], "keeper": true,
+      "note": "Kırçıl iki Kalkanlı'yı kan bağıyla iyileştirir: önce şaman. Ölünce yerdeki demir kapı açılır",
+      "surfaces": [
+        { "l": -1, "r": 41.5, "y": 3 },
+        { "l": 44.5, "r": 58.6, "y": 3 },
+        { "l": 14, "r": 18, "y": 4.75, "oneWay": true },
+        { "l": 28, "r": 32, "y": 4.75, "oneWay": true }
+      ],
+      "spawns": [
+        { "id": "kalkanli", "role": "GoblinKalkanli", "x": 22, "y": 3 },
+        { "id": "kalkanli2", "role": "GoblinKalkanli", "x": 23.2, "y": 3 },
+        { "id": "kircil", "role": "Kircil", "x": 34, "y": 3, "keeper": true }
+      ],
+      "exits": [
+        { "side": "L", "from": 3, "to": 8, "target": "r0_kuyu", "at": [27.3, 24.6] },
+        { "side": "D", "from": 41.5, "to": 44.5, "target": "r1_giris", "at": [14.2, 17.5] }
+      ]
+    },
+    {
+      "id": "r1_giris", "name": "Galeri Ağzı", "region": 1, "cell": [8, 2], "size": [1, 1],
+      "note": "Tavandaki delikten iskeleye inilir; ip merdivenleriyle yukarı dönülür. Yerdeki delik aşağı",
+      "surfaces": [
+        { "l": -1, "r": 20, "y": 3 },
+        { "l": 26, "r": 29.8, "y": 3 },
+        { "l": 4, "r": 19, "y": 15.2, "oneWay": true, "wood": true }
+      ],
+      "ropes": [
+        { "x": 5, "bottom": 3, "top": 16.6 },
+        { "x": 14.2, "bottom": 15.2, "top": 20.3 }
+      ],
+      "spawns": [ { "id": "bicakci", "role": "Bicakci", "x": 10, "y": 3 } ],
+      "exits": [
+        { "side": "U", "from": 12.7, "to": 15.7, "target": "r0_rituel", "at": [48, 3] },
+        { "side": "D", "from": 20, "to": 26, "target": "r1_ipkuyu", "at": [23, 38.5] }
+      ]
+    },
+    {
+      "id": "r1_ipkuyu", "name": "İp Kuyusu", "region": 1, "cell": [8, 0], "size": [1, 2],
+      "note": "Galeriler arası ip merdivenleri (4 ip, 5 kat); ahşap galerilerden aşağı inilir",
+      "surfaces": [
+        { "l": -1, "r": 29.8, "y": 3 },
+        { "l": 15, "r": 28.2, "y": 9.6, "oneWay": true, "wood": true },
+        { "l": 0.6, "r": 17, "y": 17.2, "oneWay": true, "wood": true },
+        { "l": -1, "r": 13.6, "y": 24.6, "oneWay": true, "wood": true },
+        { "l": 12.6, "r": 29.8, "y": 34.2, "oneWay": true, "wood": true }
+      ],
+      "ropes": [
+        { "x": 24, "bottom": 3, "top": 11 },
+        { "x": 16, "bottom": 9.6, "top": 18.6 },
+        { "x": 6, "bottom": 17.2, "top": 26 },
+        { "x": 13, "bottom": 24.6, "top": 35.6 },
+        { "x": 23, "bottom": 34.2, "top": 41.9 }
+      ],
+      "exits": [
+        { "side": "U", "from": 20, "to": 26, "target": "r1_giris", "at": [17.5, 3] },
+        { "side": "L", "from": 24.6, "to": 29.6, "target": "r1_galeri", "at": [56.1, 3] },
+        { "side": "L", "from": 3, "to": 8, "target": "r1_iskele", "at": [56.1, 3] }
+      ]
+    },
+    {
+      "id": "r1_galeri", "name": "Eski Galeri", "region": 1, "cell": [6, 1], "size": [2, 1],
+      "note": "Kalkanlı ikili sırası ve Kaba. Yerdeki çökük delikten iskelelere inilir",
+      "surfaces": [
+        { "l": -1, "r": 15.5, "y": 3 },
+        { "l": 18.5, "r": 58.6, "y": 3 },
+        { "l": 38, "r": 44, "y": 4.75, "oneWay": true, "wood": true }
+      ],
+      "spawns": [
+        { "id": "kalkanli", "role": "GoblinKalkanli", "x": 33, "y": 3 },
+        { "id": "kalkanli2", "role": "GoblinKalkanli", "x": 34.2, "y": 3 },
+        { "id": "kaba", "role": "Kaba", "x": 46, "y": 3 }
+      ],
+      "exits": [
+        { "side": "R", "from": 3, "to": 8, "target": "r1_ipkuyu", "at": [1.5, 24.6] },
+        { "side": "L", "from": 3, "to": 8, "target": "r1_depo", "at": [27.3, 3] },
+        { "side": "D", "from": 15.5, "to": 18.5, "target": "r1_iskele", "at": [17, 19.5] }
+      ]
+    },
+    {
+      "id": "r1_depo", "name": "Eski Depo", "region": 1, "cell": [5, 1], "size": [1, 1], "loot": true, "lootAt": [4, 3],
+      "note": "Çıkmaz yan oda: ganimet, Çömlekçi raflarda",
+      "surfaces": [
+        { "l": -1, "r": 29.8, "y": 3 },
+        { "l": 6, "r": 12, "y": 4.75, "oneWay": true, "wood": true }
+      ],
+      "spawns": [ { "id": "comlekci", "role": "Comlekci", "x": 12, "y": 3 } ],
+      "exits": [ { "side": "R", "from": 3, "to": 8, "target": "r1_galeri", "at": [1.5, 3] } ]
+    },
+    {
+      "id": "r1_iskele", "name": "Ahşap İskeleler", "region": 1, "cell": [6, 0], "size": [2, 1],
+      "note": "8 katlı iskele kulesi (aşağı inilir), tepede ip -> tavandaki delik. Çömlekçi yüksek iskelede",
+      "surfaces": [
+        { "l": -1, "r": 58.6, "y": 3 },
+        { "l": 8, "r": 16, "y": 4.75, "oneWay": true, "wood": true },
+        { "l": 14, "r": 22, "y": 6.5, "oneWay": true, "wood": true },
+        { "l": 8, "r": 16, "y": 8.25, "oneWay": true, "wood": true },
+        { "l": 14, "r": 22, "y": 10, "oneWay": true, "wood": true },
+        { "l": 8, "r": 16, "y": 11.75, "oneWay": true, "wood": true },
+        { "l": 14, "r": 22, "y": 13.5, "oneWay": true, "wood": true },
+        { "l": 8, "r": 16, "y": 15.25, "oneWay": true, "wood": true },
+        { "l": 13, "r": 21, "y": 17, "oneWay": true, "wood": true },
+        { "l": 33, "r": 38, "y": 4.75, "oneWay": true, "wood": true },
+        { "l": 38, "r": 48, "y": 6.5, "oneWay": true, "wood": true }
+      ],
+      "ropes": [ { "x": 17, "bottom": 17, "top": 20.3 } ],
+      "spawns": [
+        { "id": "bicakci", "role": "Bicakci", "x": 28, "y": 3 },
+        { "id": "bicakci2", "role": "Bicakci", "x": 52, "y": 3 },
+        { "id": "comlekci", "role": "Comlekci", "x": 44, "y": 6.5 }
+      ],
+      "exits": [
+        { "side": "U", "from": 15.5, "to": 18.5, "target": "r1_galeri", "at": [11.5, 3] },
+        { "side": "R", "from": 3, "to": 8, "target": "r1_ipkuyu", "at": [1.5, 3] },
+        { "side": "L", "from": 3, "to": 8, "target": "r1_kirisler", "at": [56.1, 3] }
+      ]
+    },
+    {
+      "id": "r1_kirisler", "name": "Maden Kirişleri", "region": 1, "cell": [4, 0], "size": [2, 1],
+      "note": "Maden çukuru 10-46 üstünde kirişler; 35.6-32 arası çift zıplama. Okçu yüksek kirişte. İp yol taşına çıkar",
+      "surfaces": [
+        { "l": -1, "r": 10, "y": 3 },
+        { "l": 46, "r": 58.6, "y": 3 },
+        { "l": 41, "r": 44, "y": 4.4, "oneWay": true, "wood": true },
+        { "l": 35.6, "r": 38.6, "y": 5.4, "oneWay": true, "wood": true, "doubleJump": true },
+        { "l": 29, "r": 32, "y": 5.4, "oneWay": true, "wood": true, "doubleJump": true },
+        { "l": 24, "r": 27, "y": 4.4, "oneWay": true, "wood": true },
+        { "l": 18.5, "r": 21.5, "y": 4.4, "oneWay": true, "wood": true },
+        { "l": 12.5, "r": 16, "y": 4, "oneWay": true, "wood": true },
+        { "l": 16, "r": 22, "y": 7.5, "oneWay": true, "wood": true, "doubleJump": true }
+      ],
+      "ropes": [ { "x": 5, "bottom": 3, "top": 20.3 } ],
+      "spawns": [ { "id": "okcu", "role": "ZehirliOkcu", "x": 19, "y": 7.5 } ],
+      "exits": [
+        { "side": "R", "from": 3, "to": 8, "target": "r1_iskele", "at": [1.5, 3] },
+        { "side": "L", "from": 3, "to": 8, "target": "r1_catal", "at": [84.9, 3] },
+        { "side": "U", "from": 2, "to": 8, "target": "r1_yoltasi", "at": [10, 3] }
+      ]
+    },
+    {
+      "id": "r1_yoltasi", "name": "Yol Taşı", "region": 1, "cell": [4, 1], "size": [1, 1], "shrine": true, "rest": [16, 3],
+      "note": "Çatal'dan önce dinlenme; yerdeki delikten kirişlere inilir",
+      "surfaces": [
+        { "l": -1, "r": 2, "y": 3 },
+        { "l": 8, "r": 29.8, "y": 3 }
+      ],
+      "exits": [ { "side": "D", "from": 2, "to": 8, "target": "r1_kirisler", "at": [5, 12] } ]
+    },
+    {
+      "id": "r1_catal", "name": "Hücum Meydanı", "region": 1, "cell": [1, 0], "size": [3, 1], "keeper": true,
+      "note": "Domuz Binicisi Çatal: boydan boya hücum için düz, geniş oda; iki kaçış kayası",
+      "surfaces": [
+        { "l": -1, "r": 87.4, "y": 3 },
+        { "l": 24, "r": 28, "y": 4.75, "oneWay": true },
+        { "l": 58, "r": 62, "y": 4.75, "oneWay": true }
+      ],
+      "spawns": [ { "id": "catal", "role": "Catal", "x": 62, "y": 3, "keeper": true } ],
+      "exits": [
+        { "side": "R", "from": 3, "to": 8, "target": "r1_kirisler", "at": [1.5, 3] },
+        { "side": "L", "from": 3, "to": 8, "target": "r2_kapi", "at": [27.3, 3] }
+      ]
+    },
+    {
+      "id": "r2_kapi", "name": "Kemik Kapısı", "region": 2, "cell": [0, 0], "size": [1, 1],
+      "note": "Kaba ve Pusucu. İp merdiveni tavandaki delikten tırmanışa",
+      "surfaces": [ { "l": -1, "r": 29.8, "y": 3 } ],
+      "ropes": [ { "x": 5, "bottom": 3, "top": 20.3 } ],
+      "spawns": [
+        { "id": "kaba", "role": "Kaba", "x": 20, "y": 3 },
+        { "id": "pusucu", "role": "Pusucu", "x": 12, "y": 5.8, "perch": true }
+      ],
+      "exits": [
+        { "side": "R", "from": 3, "to": 8, "target": "r1_catal", "at": [1.5, 3] },
+        { "side": "U", "from": 2, "to": 8, "target": "r2_tirmanis", "at": [10, 3] }
+      ]
+    },
+    {
+      "id": "r2_tirmanis", "name": "Taht Tırmanışı", "region": 2, "cell": [0, 1], "size": [1, 2],
+      "note": "21 çıkıntılı dikey tırmanış, iki çift zıplama noktası; Pusucu kirişte",
+      "surfaces": [
+        { "l": -1, "r": 2, "y": 3 },
+        { "l": 8, "r": 29.8, "y": 3 },
+        { "l": 12, "r": 16, "y": 4.7, "oneWay": true },
+        { "l": 17.5, "r": 21.5, "y": 6.4, "oneWay": true },
+        { "l": 23, "r": 27.5, "y": 8.1, "oneWay": true },
+        { "l": 17.5, "r": 21.5, "y": 9.8, "oneWay": true },
+        { "l": 12.5, "r": 16, "y": 11.5, "oneWay": true },
+        { "l": 5, "r": 10, "y": 14.3, "oneWay": true, "doubleJump": true },
+        { "l": 11.5, "r": 15.5, "y": 16, "oneWay": true },
+        { "l": 17, "r": 21, "y": 17.7, "oneWay": true },
+        { "l": 22.5, "r": 28.2, "y": 19.4, "oneWay": true, "wood": true },
+        { "l": 17, "r": 21, "y": 21.1, "oneWay": true },
+        { "l": 11.5, "r": 15.5, "y": 22.8, "oneWay": true },
+        { "l": 5.5, "r": 10, "y": 24.5, "oneWay": true },
+        { "l": 0.6, "r": 5, "y": 27.3, "oneWay": true, "doubleJump": true },
+        { "l": 6.5, "r": 10.5, "y": 29, "oneWay": true },
+        { "l": 12, "r": 16, "y": 30.7, "oneWay": true },
+        { "l": 17.5, "r": 21.5, "y": 32.4, "oneWay": true },
+        { "l": 23, "r": 28.2, "y": 34.1, "oneWay": true },
+        { "l": 17.5, "r": 21.5, "y": 35.8, "oneWay": true },
+        { "l": 22, "r": 26.5, "y": 37.5, "oneWay": true },
+        { "l": 17.5, "r": 21.5, "y": 39.2, "oneWay": true },
+        { "l": 21, "r": 25, "y": 40.9, "oneWay": true }
+      ],
+      "spawns": [ { "id": "pusucu", "role": "Pusucu", "x": 25, "y": 22.2, "perch": true } ],
+      "exits": [
+        { "side": "D", "from": 2, "to": 8, "target": "r2_kapi", "at": [5, 12] },
+        { "side": "R", "from": 3, "to": 8, "target": "r2_yoltasi", "at": [1.5, 3] },
+        { "side": "U", "from": 18, "to": 26, "target": "r2_taht", "at": [28.5, 3] }
+      ]
+    },
+    {
+      "id": "r2_yoltasi", "name": "Yol Taşı", "region": 2, "cell": [1, 1], "size": [1, 1], "shrine": true, "rest": [14, 3],
+      "note": "Tırmanıştan önce son dinlenme",
+      "surfaces": [ { "l": -1, "r": 29.8, "y": 3 } ],
+      "exits": [ { "side": "L", "from": 3, "to": 8, "target": "r2_tirmanis", "at": [27.3, 3] } ]
+    },
+    {
+      "id": "r2_taht", "name": "Taht Salonu", "region": 2, "cell": [0, 3], "size": [2, 1], "keeper": true,
+      "note": "Oymak Beyi Kara Diş; iki sıçrama kayası. Ölümü yolculuğu bitirir",
+      "surfaces": [
+        { "l": -1, "r": 18, "y": 3 },
+        { "l": 26, "r": 58.6, "y": 3 },
+        { "l": 8, "r": 12, "y": 5.4, "oneWay": true, "doubleJump": true },
+        { "l": 40, "r": 44, "y": 5.4, "oneWay": true, "doubleJump": true }
+      ],
+      "spawns": [ { "id": "karadis", "role": "KaraDis", "x": 46, "y": 3, "keeper": true } ],
+      "exits": [ { "side": "D", "from": 18, "to": 26, "target": "r2_tirmanis", "at": [22, 41.5] } ]
+    }
+  ]
+}

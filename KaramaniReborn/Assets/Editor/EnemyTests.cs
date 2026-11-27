@@ -8,6 +8,15 @@ namespace KaramaniReborn.Editor
     {
         public static void Verify(GameRoot root)
         {
+            NeferHdTests.Verify(root);
+            SpearmanHdTests.Verify(root);
+            ArslanHdTests.Verify(root);
+            KorDemirHdTests.Verify(root);
+            KurtbasHdTests.Verify(root);
+            KaraMuradHdTests.Verify(root);
+            SorcererHdTests.Verify(root);
+            AlmosHdTests.Verify(root);
+            AlmosChapterTests.Verify(root);
             Profiles(root);
             Debug.Log("KARAMANI_ENEMY_PROFILES_PASS · six regular enemies with spec values and placeholder sheets");
             Attacks(root);
@@ -22,6 +31,19 @@ namespace KaramaniReborn.Editor
             Kurtbas(root);
             KaraMurad(root);
             BossFixes(root);
+            GoblinTests.Verify(root);   // 2. kısım temeli (roller, bölge 4-6 dizilişi, saldırı sırası, pusu noktaları)
+            KircilTests.Verify(root);   // Kan Şamanı Kırçıl (lanet, kurtlar, kan bağı, itme)
+            CatalTests.Verify(root);    // Domuz Binicisi Çatal ve domuzu (hücum, duruş, binekten atlayış, yaya kombo, kapı)
+            KaraDisTests.Verify(root);  // Oymak Beyi Kara Diş, birinci evre (kombo, kesikler, ışınlanma, üçgen, kaya sekmesi, çekme, gök ateşi)
+            KaraDisTests.VerifyPhase2(root);   // Kara Diş, ikinci evre (kükreme, pala fırtınası, iki turlu üçgen, 5 top, çekme -> kombo, ışınlanma 2 sn, nefeslenme)
+            CombatSafetyTests.Verify(root); // T-021: gerçek bekleme, sürü tepkisi, darbe arası, duvar/çukur ve saldırgan sınırı
+            PerformanceTests.Verify(root); // T-022: özgün piksel çıktısı ve gerçek kalite geçişleri
+            AlmosEnvironmentTests.Verify(root); // T-025: ayrı manzara, modüler zemin, gerçek hareket ve hizalama
+            RoomTests.Verify(root);     // 2. kısım oda sistemi (SotN tarzı mağara haritası; deneme haritasıyla)
+            StructureTests.Verify(root); // 2. kısmın beş bölümü: dalgalar, yem, mağara haritası, kartlar, yolculuk
+            HudRegressionTests.Verify(root); // Aynı karede düşman değişimi ve odak kaybında panel önceliği
+            SaveSafetyTests.Verify(root); // İzole diskte kayıt/yedek, bozuk veri ve gerçek oda ilerlemesi
+            RoomSafetyTests.Verify(root); // Harita yükleme, güvenli oda geçişi ve gerçek mağara geçitleri
         }
 
         // Son düzeltme dalgası (ağalar): ateş, humbara hedefi, sıçrayış, kanca / itme, yakalama
@@ -33,7 +55,7 @@ namespace KaramaniReborn.Editor
             Debug.Log("KARAMANI_BOSS_FIXES_PASS · boss fire dies with the boss, arena fire spares the exit, grenade lands on the ground, leap slam avoids pits + stops on landing, no walking into fire, grab chosen + 30, hook / push only on a real hit, fire burns without hitstun");
         }
 
-        static void Assert(bool ok, string message) => ArtValidation.Assert(ok, message);
+        internal static void Assert(bool ok, string message) => ArtValidation.Assert(ok, message);
 
         // Deneme alanı: 0. bölüm, oyuncu x=4'te sağa bakar; bölümün kendi düşmanları uzağa alınır,
         // denenen düşman oyuncunun gap birim önüne konur. intentTime=99: kendiliğinden saldırmaz.
@@ -47,7 +69,7 @@ namespace KaramaniReborn.Editor
         }
 
         // 120 Hz simülasyon; input kare sırasını alır
-        static void Run(GameWorld w, float seconds, Func<int, InputFrame> input = null)
+        internal static void Run(GameWorld w, float seconds, Func<int, InputFrame> input = null)
         {
             int steps = Mathf.RoundToInt(seconds * 120);
             for (int i = 0; i < steps; i++) w.Simulate(1f / 120, input?.Invoke(i) ?? new InputFrame(), true);

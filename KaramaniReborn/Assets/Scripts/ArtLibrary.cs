@@ -42,11 +42,13 @@ namespace KaramaniReborn
         // Uzak manzaranın dünya yüksekliği: görüş yüksekliği + kaydırma payı
         public const float BackgroundHeight = GameView.OrthographicSize * 2 + 1.6f;
 
-        public static Sprite PixelBackground(int zone, float worldHeight)
+        public static Sprite PixelBackground(int zone, float worldHeight, string resourcePath = null)
         {
-            string key = "pixel-background-" + zone;
+            string key = resourcePath == null ? "pixel-background-" + zone : "pixel-background-resource-" + resourcePath + "-" + Mathf.RoundToInt(worldHeight / PixelPipeline.PixelSize);
             if (single.TryGetValue(key, out var found)) return found;
-            var source = Background(zone).texture;
+            long backgroundStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            var source = resourcePath == null ? Background(zone).texture : Resources.Load<Texture2D>(resourcePath);
+            if (!source) throw new InvalidOperationException("Uzak çevre resmi eksik: " + resourcePath);
             int sw = source.width, sh = source.height;
             int h = Mathf.RoundToInt(worldHeight / PixelPipeline.PixelSize / 2) * 2;
             int w = Mathf.RoundToInt(sw * h / (float)sh / 2) * 2;
@@ -65,7 +67,7 @@ namespace KaramaniReborn
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = key };
             tex.SetPixels(Kuwahara(small, w, h, 2)); tex.Apply();
             var sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(.5f, .5f), 1 / PixelPipeline.PixelSize, 0, SpriteMeshType.FullRect);
-            sprite.name = key; return single[key] = sprite;
+            sprite.name = key; RuntimePerformance.BackgroundMs += (System.Diagnostics.Stopwatch.GetTimestamp() - backgroundStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency; return single[key] = sprite;
         }
 
         // Menüdeki bölge resmi: oyundaki gibi piksellenmiş, renk ayarlı ve bölge paletine oturtulmuş
@@ -73,10 +75,11 @@ namespace KaramaniReborn
         {
             string key = "menu-painting-" + zone;
             if (single.TryGetValue(key, out var found)) return found;
+            long menuStart = System.Diagnostics.Stopwatch.GetTimestamp();
             var pixel = PixelBackground(zone, BackgroundHeight).texture;
             var tex = PixelLook.For(zone).Grade(pixel.GetPixels(), pixel.width, pixel.height);
             var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect);
-            sprite.name = key; return single[key] = sprite;
+            sprite.name = key; RuntimePerformance.MenuMs += (System.Diagnostics.Stopwatch.GetTimestamp() - menuStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency; return single[key] = sprite;
         }
 
         // Her piksel için dört komşu pencereden parlaklığı en düzgün olanın ortalaması alınır;
@@ -84,12 +87,13 @@ namespace KaramaniReborn
         static Color[] Kuwahara(Color[] src, int w, int h, int r)
         {
             int stride = w + 1; var tables = new double[5][];
+            var v = new double[5];   // her piksel için ayrı küçük dizi üretme
             for (int t = 0; t < 5; t++) tables[t] = new double[stride * (h + 1)];
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     var c = src[y * w + x]; double l = .299 * c.r + .587 * c.g + .114 * c.b;
-                    double[] v = { c.r, c.g, c.b, l, l * l };
+                    v[0] = c.r; v[1] = c.g; v[2] = c.b; v[3] = l; v[4] = l * l;
                     int i = (y + 1) * stride + x + 1;
                     for (int t = 0; t < 5; t++) tables[t][i] = v[t] + tables[t][i - stride] + tables[t][i - 1] - tables[t][i - stride - 1];
                 }
@@ -181,9 +185,9 @@ namespace KaramaniReborn
             s.name = name; single[name] = s; return s;
         }
 
-        public static Sprite[] Rig(bool guard)
+        public static Sprite[] HeroParts()
         {
-            string name = guard ? "guard-parts" : "hero-parts";
+            const string name = "hero-parts";
             if (atlases.TryGetValue(name, out var cached)) return cached;
             var tex = Resources.Load<Texture2D>("Art/" + name);
             if (!tex) throw new InvalidOperationException("Missing atlas: " + name);

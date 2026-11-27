@@ -11,4 +11,11 @@ if (-not $karamaniAudit.WaitForExit(120000)) {
     throw 'Sadece bu betiğin başlattığı doğrulama oyuncusu zaman aşımında kapatıldı.'
 }
 if ($karamaniAudit.ExitCode -ne 0 -or -not (Select-String -LiteralPath $karamaniPlayerLog -SimpleMatch 'KARAMANI_PLAYER_VERIFY_SUCCESS' -Quiet)) { throw "EXE doğrulaması başarısız. Günlük: $karamaniPlayerLog" }
-Get-Content -LiteralPath (Join-Path $karamaniReview 'player-verification.txt')
+$karamaniReport = Join-Path $karamaniReview 'player-verification.txt'
+foreach ($karamaniRedirect in (Select-String -LiteralPath $karamaniPlayerLog -SimpleMatch 'KARAMANI_REVIEW_REDIRECT')) {
+    if ($karamaniRedirect.Line.Contains($karamaniReport + ' => ')) {
+        $karamaniReport = $karamaniRedirect.Line.Substring($karamaniRedirect.Line.IndexOf(' => ') + 4).Trim()
+    }
+}
+Write-Output "Fresh report: $karamaniReport"
+Get-Content -LiteralPath $karamaniReport

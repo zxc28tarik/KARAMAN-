@@ -42,6 +42,7 @@ namespace KaramaniReborn.Editor
         [MenuItem("Karamani/Windows sürümünü derle")]
         public static void BuildWindows()
         {
+            PlayerSettings.enableFrameTimingStats = true;
             Configure(); Directory.CreateDirectory("Build");
             var report = BuildPipeline.BuildPlayer(EditorBuildSettings.scenes, "Build/KaramaniReborn.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Windows build failed: " + report.summary.result);
@@ -57,8 +58,8 @@ namespace KaramaniReborn.Editor
             VerifyPresentation(root); VerifyPixelLook(root); VerifyCharacters(root);
             root.menu = false; root.hud.SetMenu(false);
             VerifyInput(); VerifyLocomotion(root); VerifyJump(root); VerifyLedge(root); VerifyAgility(root); VerifyCombat(root); VerifyRanged(root); EnemyTests.Verify(root); VerifyJourney(root);
-            CaptureBosses(root); CaptureChapters(root); CaptureAnimation(root);
-            File.WriteAllText("Review/verification.txt", "PASS: 4:3 presentation and uniform pixel projection on 4:3, 16:9, ultrawide and portrait windows\nPASS: menu, pause and gameplay HUD stay inside the 4:3 viewport\nPASS: idle hero occupies 20-26 percent of viewport height without source-art resizing\nPASS: Last Faith-style pixel pipeline: 360x270 world, every chapter limited to its palette, HUD on its own crisp layer\nPASS: ten source PNG dimensions match imported Unity textures exactly\nPASS: no power-of-two resizing / no texture compression\nPASS: single-piece frame characters: one sprite per actor, no separate limb parts, all 6 character sheets\nPASS: every action state has a drawn clip; the player never falls back to a substitute clip\nPASS: stride-locked planted feet (< 1 game pixel), unscaled frames on the game-pixel grid\nPASS: high-refresh and hit-stop input latch\nPASS: buffered three-hit combo and actual blade intersection\nPASS: timed parry and dodge invulnerability\nPASS: jump takeoff, apex and landing\nPASS: ledge grab, hang and climb onto the ledge\nPASS: double jump, backdash and bouncing downward strike\nPASS: pistol contact and elevated archer aim\nPASS: checkpoint interaction and respawn\nPASS: four chapter gate transitions and journey completion\nPASS: painted walkway / physical surface alignment (<0.001 units)\nPASS: four chapters rendered by Unity with native HUD\n");
+            CaptureBosses(root); CapturePart2(root); CaptureChapters(root); CaptureAnimation(root);
+            ReviewOutput.WriteText("Review/verification.txt", "PASS: 4:3 presentation and uniform pixel projection on 4:3, 16:9, ultrawide and portrait windows\nPASS: menu, pause and gameplay HUD stay inside the 4:3 viewport\nPASS: idle hero occupies 20-26 percent of viewport height without source-art resizing\nPASS: Last Faith-style pixel pipeline: 360x270 world, every chapter limited to its palette, HUD on its own crisp layer\nPASS: ten source PNG dimensions match imported Unity textures exactly\nPASS: no power-of-two resizing / no texture compression\nPASS: single-piece frame characters: one sprite per actor, no separate limb parts, all 6 character sheets\nPASS: every action state has a drawn clip; the player never falls back to a substitute clip\nPASS: stride-locked planted feet (< 1 game pixel), unscaled frames on the game-pixel grid\nPASS: high-refresh and hit-stop input latch\nPASS: buffered three-hit combo and actual blade intersection\nPASS: timed parry and dodge invulnerability\nPASS: jump takeoff, apex and landing\nPASS: ledge grab, hang and climb onto the ledge\nPASS: double jump, backdash and bouncing downward strike\nPASS: pistol contact and elevated archer aim\nPASS: checkpoint interaction and respawn\nPASS: seven chapter gate transitions (zones 1-7; the seventh, Kemik Tahtı, completes the journey) and journey completion\nPASS: painted walkway / physical surface alignment (<0.001 units)\nPASS: four chapters rendered by Unity with native HUD\nPASS: part 2 gates: Yağma Yolu shut until its waves die, Sisli Koru open, cave regions open on their keepers' deaths, Kara Diş's death completes the journey\nPASS: part 2 chapters 5-9 rendered (cave chapters in their region entry rooms) and Oymak Beyi Kara Diş in the throne hall\n");
             Debug.Log("KARAMANI_VERIFY_SUCCESS");
         }
 
@@ -121,7 +122,7 @@ namespace KaramaniReborn.Editor
                 ArtValidation.Assert(t.gameObject.layer == PixelPipeline.UILayer, "HUD object outside the UI layer: " + t.name);
             Directory.CreateDirectory("Review/pixel");
             string counts = "";
-            for (int zone = 0; zone < 4; zone++)
+            for (int zone = 0; zone < ZoneDefinition.Count; zone++)
             {
                 root.LoadZone(zone, true); root.TickCamera(0, true); root.stage.Tick(0, 1, root.gameCamera.transform.position);
                 px.Render();
@@ -130,7 +131,7 @@ namespace KaramaniReborn.Editor
                 var unique = new HashSet<int>();
                 foreach (var c in tex.GetPixels32()) unique.Add(c.r << 16 | c.g << 8 | c.b);
                 ArtValidation.Assert(unique.Count <= px.PaletteCount && unique.Count >= 10, "Chapter " + (zone + 1) + " left its palette: " + unique.Count + " colors");
-                File.WriteAllBytes("Review/pixel/chapter-" + (zone + 1) + ".png", tex.EncodeToPNG());
+                ReviewOutput.WriteBytes("Review/pixel/chapter-" + (zone + 1) + ".png", tex.EncodeToPNG());
                 UnityEngine.Object.DestroyImmediate(tex); counts += " " + unique.Count;
             }
             root.ReturnToMenu();
@@ -157,14 +158,20 @@ namespace KaramaniReborn.Editor
                     // TODO: Büyücü kendi HD sayfasını alınca kaldır
                     // Kara Murad da 1.6 boyunda; yer tutucu komutan çizimi bunu gösteremez (boy aralığı 1 boyutu için)
                     // TODO: Kara Murad'ın HD sayfası (Karamani'nin 1.6 katı boy) gelince kaldır
+                    // Goblinler yer tutucu insan çizimiyle gelir (boyları .68-1.15); piksel sayfa boyla ölçeklenmediğinden yalnız boy denetimi onlara uygulanmaz:
+                    // tek parça sprite ve her durumun klibi denetimleri goblinlerde de çalışır (tek parça karakter kuralı)
+                    // TODO: goblinlerin HD sayfaları gelince boy denetimini de aç
                     if (role != EnemyRole.Sorcerer && role != EnemyRole.KaraMurad) foreach (bool player in role == EnemyRole.Nefer ? new[] { true, false } : new[] { false })
                     {
                         var a = new Actor { player = player, role = role, boss = role == EnemyRole.Captain, position = new Vector2(3, -2.25f), size = player ? 1 : EnemyProfile.For(role).size };
                         var view = new PixelCharacter(a, parent);
                         ArtValidation.Assert(view.root.GetComponentsInChildren<SpriteRenderer>(true).Length == 1, view.variant + " is not a single-piece sprite");
-                        float idleHeight = view.VisibleHeight / a.size;
-                        ArtValidation.Assert(idleHeight > 2.25f && idleHeight < 2.8f, view.variant + " idle height off-model: " + view.VisibleHeight);
-                        heights += $" {view.variant}={view.VisibleHeight:F2}";
+                        if (!EnemyProfile.For(role).goblin || player)
+                        {
+                            float idleHeight = view.VisibleHeight / a.size;
+                            ArtValidation.Assert(idleHeight > 2.25f && idleHeight < 2.8f, view.variant + " idle height off-model: " + view.VisibleHeight);
+                            heights += $" {view.variant}={view.VisibleHeight:F2}";
+                        }
                         foreach (var state in states)
                         {
                             a.Enter(state, .6f); a.stateTime = .3f; a.combo = 1; a.grounded = state is not (ActionState.Jump or ActionState.Fall);
@@ -353,6 +360,45 @@ namespace KaramaniReborn.Editor
             Debug.Log("KARAMANI_BOSS_CAPTURES · Review/boss-1..4.png, player at home - 3, boss bar on");
         }
 
+        // 2. kısmın görüntüleri: kart 4-8 = Review/chapter-5..9.png (Yağma Yolu, Sisli Koru, mağaranın üç bölgesinin giriş odası);
+        // en yakın düşman oyuncunun 1.7 önüne (sağlam zemindeyse) alınır, oyuncu kesik pozunda. Kara Diş taht salonunda: Review/boss-9.png
+        static void CapturePart2(GameRoot root)
+        {
+            float oldSize = root.gameCamera.orthographicSize;
+            root.gameCamera.orthographicSize = GameView.OrthographicSize;
+            for (int card = 4; card < GameRoot.CardCount; card++)
+            {
+                root.roomProgress = new RoomProgress(); root.LoadCard(card, true); root.chapterTime = 0;
+                var w = root.world; var pl = w.player;
+                ArtValidation.Assert(card < GameRoot.CaveZone ? w.zone.index == card && w.room == null : w.zone.index == GameRoot.CaveZone && w.room.region == card - GameRoot.CaveZone, "Card " + card + " did not load its chapter");
+                if (w.room == null) pl.position = new Vector2(4.7f, w.zone.floor);
+                Actor near = null;
+                foreach (var e in w.enemies) if (!e.Dead && !e.perched && (near == null || Mathf.Abs(e.position.x - pl.position.x) < Mathf.Abs(near.position.x - pl.position.x))) near = e;
+                pl.face = 1;
+                if (near != null)
+                    foreach (int side in new[] { 1, -1 })
+                        if (w.SolidSpot(pl.position.x + side * 1.7f, pl.position.y))
+                        { pl.face = side; near.position = new Vector2(pl.position.x + side * 1.7f, pl.position.y); near.face = -side; break; }
+                pl.grounded = true; pl.Enter(ActionState.Light, .44f); pl.stateTime = .21f;
+                pl.view.ResetContacts(); pl.view.Render(pl, .016f, 1);
+                if (near != null) { near.view.ResetContacts(); near.view.Render(near, .016f, 1); w.effects.Impact(near.position + Vector2.up * 1.5f, pl.face, false, false); }
+                root.TickCamera(0, true); root.stage.Tick(0, 1, root.gameCamera.transform.position); root.hud.Tick(.1f); root.hud.Follow(root.gameCamera);
+                ArtValidation.Capture(root.gameCamera, "Review/chapter-" + (card + 1) + ".png");
+            }
+            // Kara Diş: taht salonunda, oyuncu 3 birim önünde; salon mühürlü, can çubuğu onun
+            root.roomProgress = new RoomProgress(); root.LoadZone(GameRoot.CaveZone, true); root.chapterTime = 0;
+            var world = root.world; var hall = world.zone.rooms.Find("r2_taht"); var spawn = hall.spawns[0].position;
+            world.MoveToRoom("r2_taht", new Vector2(spawn.x - 3, spawn.y));
+            var player = world.player; var karaDis = world.enemies.Find(a => a.role == EnemyRole.KaraDis);
+            karaDis.position = spawn; karaDis.face = -1; player.face = 1; player.grounded = true;
+            player.view.ResetContacts(); karaDis.view.ResetContacts(); player.view.Render(player, .016f, 1); karaDis.view.Render(karaDis, .016f, 1);
+            root.TickCamera(0, true); root.stage.Tick(0, 1, root.gameCamera.transform.position); root.hud.Tick(.1f); root.hud.Follow(root.gameCamera);
+            ArtValidation.Assert(world.Sealed && world.BarTarget == karaDis, "Throne hall is not sealed or the bar does not show Kara Diş");
+            ArtValidation.Capture(root.gameCamera, "Review/boss-9.png");
+            root.gameCamera.orthographicSize = oldSize; root.roomProgress = new RoomProgress();
+            Debug.Log("KARAMANI_PART2_CAPTURES · Review/chapter-5..9.png (cards 4-8, cave chapters in their region entry rooms), Review/boss-9.png (Kara Diş, throne hall, bar on)");
+        }
+
         static void VerifyJourney(GameRoot root)
         {
             root.LoadZone(0, true); var w = root.world;
@@ -361,17 +407,25 @@ namespace KaramaniReborn.Editor
             w.Damage(w.player, 1000, 1, true, true); root.Respawn();
             ArtValidation.Assert(root.world.player.position.x == 21 && !root.world.player.Dead, "Checkpoint respawn failed");
             root.LoadZone(0, true);
-            for (int zone = 0; zone < 4; zone++)
+            for (int zone = 0; zone < ZoneDefinition.Count; zone++)
             {
                 w = root.world; ArtValidation.Assert(w.zone.index == zone, "Unexpected chapter in journey");
-                var boss = w.enemies.Find(a => a.boss); w.Damage(boss, 1000, 1, true, true);
+                // 2. kısım (Görev 5): Yağma Yolu'nun dalgaları, Sisli Koru'nun açık kapısı, mağarada bekçiler ve Kara Diş'in finali
+                if (zone >= 4)
+                {
+                    // Girişte kapı: Yağma Yolu dalgalar bitmeden kapalı, Sisli Koru bekçisiz (baştan açık), mağarada bölge bekçisi yaşarken kapalı
+                    w.Simulate(1f / 120, new InputFrame(), false);
+                    ArtValidation.Assert(w.cleared == (zone == 5), "Chapter " + (zone + 1) + " gate at entry: cleared = " + w.cleared);
+                    StructureTests.ClearZone(root); root.AdvanceIfRequested(); continue;
+                }
+                var boss = w.enemies.Find(a => a.boss); if (boss != null) w.Damage(boss, 1000, 1, true, true);
                 w.player.position.x = 55; w.Simulate(1f / 120, new InputFrame { interact = true }, false);
                 ArtValidation.Assert(w.transitionRequested, "Defeated captain did not unlock the gate");
                 root.AdvanceIfRequested();
             }
-            ArtValidation.Assert(root.journeyComplete && !root.menu, "Fourth gate did not complete the journey");
+            ArtValidation.Assert(root.journeyComplete && !root.menu, "Seventh gate did not complete the journey");
             root.ReturnToMenu(); ArtValidation.Assert(root.menu && !root.journeyComplete, "Completion menu return failed");
-            Debug.Log("KARAMANI_JOURNEY_PASS · checkpoints, death/respawn, four gates, completion");
+            Debug.Log("KARAMANI_JOURNEY_PASS · checkpoints, death/respawn, seven chapter gates (zones 1-7, the last one completes), completion");
         }
 
         static void VerifyRanged(GameRoot root)

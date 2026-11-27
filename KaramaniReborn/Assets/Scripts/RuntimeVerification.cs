@@ -23,6 +23,9 @@ namespace KaramaniReborn
             // Exercise the production initialization, fonts, native UI and graphics device,
             // then drive the simulation deterministically without changing the user's save.
             game.reviewMode = true;
+            // Denetimin kombo hedefi ilk bölümün Neferidir. Kullanıcının son seçtiği bölümde
+            // kalkanlı bir düşman bulunabilir; kayıt seçimi testin sonucunu değiştirmemeli.
+            game.PreviewCard(0);
             AudioListener.volume = 0;
             Application.logMessageReceived += OnLog;
         }
@@ -44,7 +47,8 @@ namespace KaramaniReborn
                     bool clicked = false;
                     foreach (var button in game.hud.root.GetComponentsInChildren<Button>(true))
                         if (button.name == "YOLCULUĞA BAŞLA") { button.onClick.Invoke(); clicked = true; break; }
-                    Check(clicked && !game.menu && !game.world.player.Dead, "Start button did not start a playable chapter");
+                    Check(clicked && !game.menu && !game.world.player.Dead && game.world.zone.index == 0 && game.world.enemies[0].role == EnemyRole.Nefer,
+                        "Start button did not start the deterministic first-chapter combat fixture");
                     game.chapterTime = 0;
                     Debug.Log("KARAMANI_PLAYER_MENU_PASS");
                 }
@@ -104,7 +108,7 @@ namespace KaramaniReborn
                 {
                     VerifyWindowCapture();
                     Debug.Log("KARAMANI_PLAYER_VERIFY_SUCCESS · actual Windows player, menu, movement, jump, blade contact, combo, pause, checkpoint, four chapters");
-                    File.WriteAllText(Path.Combine(output, "player-verification.txt"), "PASS: standalone Windows player initialized without an exception\nPASS: 4:3 viewport without painting stretch\nPASS: window-sized native camera render, visible content and black aspect margins\nPASS: native menu Start action\nPASS: single-piece frame characters: unscaled, on the pixel grid, stride-locked feet\nPASS: movement, jump and landing\nPASS: real blade contacts and buffered three-hit combo\nPASS: pause / resume\nPASS: checkpoint interaction / respawn\nPASS: all four chapters initialized and rendered\nWindow: " + Screen.width + "x" + Screen.height + "\nGraphics: " + SystemInfo.graphicsDeviceName + "\nUnity: " + Application.unityVersion + "\n");
+                    ReviewOutput.WriteText(Path.Combine(output, "player-verification.txt"), "PASS: standalone Windows player initialized without an exception\nPASS: 4:3 viewport without painting stretch\nPASS: window-sized native camera render, visible content and black aspect margins\nPASS: native menu Start action\nPASS: single-piece frame characters: unscaled, on the pixel grid, stride-locked feet\nPASS: movement, jump and landing\nPASS: real blade contacts and buffered three-hit combo\nPASS: pause / resume\nPASS: checkpoint interaction / respawn\nPASS: all four chapters initialized and rendered\nWindow: " + Screen.width + "x" + Screen.height + "\nGraphics: " + SystemInfo.graphicsDeviceName + "\nUnity: " + Application.unityVersion + "\n");
                     Finish(0);
                 }
             }
@@ -114,7 +118,7 @@ namespace KaramaniReborn
         static void Check(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
         void VerifyWindowCapture()
         {
-            string path = Path.Combine(output, "player-window.png");
+            string path = ReviewOutput.ActualPath(Path.Combine(output, "player-window.png"));
             Check(File.Exists(path), "Window-sized native render was not produced");
             var image = new Texture2D(2, 2, TextureFormat.RGB24, false);
             Check(image.LoadImage(File.ReadAllBytes(path)), "Could not read the Unity window capture");
@@ -162,7 +166,7 @@ namespace KaramaniReborn
             var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
             var old = RenderTexture.active; RenderTexture.active = rt;
             tex.ReadPixels(new Rect(0, 0, width, height), 0, 0); tex.Apply();
-            File.WriteAllBytes(Path.Combine(output, name), tex.EncodeToPNG());
+            ReviewOutput.WriteBytes(Path.Combine(output, name), tex.EncodeToPNG());
             RenderTexture.active = old; camera.targetTexture = oldTarget; camera.rect = oldRect;
             game.marginCamera.targetTexture = oldMarginTarget;
             Destroy(tex); Destroy(rt);

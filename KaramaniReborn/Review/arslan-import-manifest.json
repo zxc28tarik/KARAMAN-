@@ -1,0 +1,86 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/24.gif",
+    "frames": 4,
+    "source_sha256": "4976565f400709360a26025f4a7f96d82455f1c2bb6707f9a9104c2d0b6ca499",
+    "contact_frame": null
+  },
+  {
+    "clip": "idle_burn",
+    "source": "on-test/onizlemeler/25.gif",
+    "frames": 4,
+    "source_sha256": "de9ee8652451ffbcbe555b2b29af74c91e4eb06042882f4c32974382aef2c2f3",
+    "contact_frame": null
+  },
+  {
+    "clip": "walk",
+    "source": "duzeltme-01/arslan-yuruyus-alfa.png",
+    "frames": 8,
+    "source_sha256": "fba8cb6b437c453ee64267b56215bc2d53c6fbab43ba7cca75930d63f9141348",
+    "contact_frame": null
+  },
+  {
+    "clip": "walk_burn",
+    "source": "duzeltme-01/arslan-alevli-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "46e62de78930ab78cfa67f513575dfb09702ccce097bc8d4580525142218a20f",
+    "contact_frame": null
+  },
+  {
+    "clip": "sweep",
+    "source": "duzeltme-02/arslan-sancak-kombo.gif",
+    "frames": 8,
+    "source_sha256": "481732963d468171b857f21e9ed17c8352a225b79a52b0d5b609a7355cbdab27",
+    "contact_frame": 4
+  },
+  {
+    "clip": "burnsweep",
+    "source": "duzeltme-04/arslan-alevli-kombo.gif",
+    "frames": 8,
+    "source_sha256": "aee678d1e2314431e9ba72cdff1a3e1f170d8e8f71968a0dc80a4f0cda27588b",
+    "contact_frame": 4
+  },
+  {
+    "clip": "thrust",
+    "source": "duzeltme-04/arslan-sancak-durtus.gif",
+    "frames": 6,
+    "source_sha256": "b20eaaecea0efc0e3b9bbe9ae8bb3c20e65c8f58caa50b6992a6c3143fd35acf",
+    "contact_frame": 3
+  },
+  {
+    "clip": "plant",
+    "source": "duzeltme-04/arslan-sancak-komutu.gif",
+    "frames": 6,
+    "source_sha256": "05809fa5b7c8152567aeb92264139e68a85ef38ab01216ebb6bb24bc4b6e1c30",
+    "contact_frame": 2
+  },
+  {
+    "clip": "ignite",
+    "source": "duzeltme-02/arslan-sancak-tutusturma.gif",
+    "frames": 6,
+    "source_sha256": "12fd0ef29a9da9b43ba7bc2373f8daf4567aa64199a6341c74ac8a599467a41b",
+    "contact_frame": 4
+  },
+  {
+    "clip": "hurt",
+    "source": "on-test/onizlemeler/31.gif",
+    "frames": 3,
+    "source_sha256": "f0b23bbcf23eb4634c6d3c4de1557870555ea5c4e452a9ae2b8d3f264c9c2117",
+    "contact_frame": null
+  },
+  {
+    "clip": "hurt_burn",
+    "source": "on-test/onizlemeler/37.gif",
+    "frames": 3,
+    "source_sha256": "ea000bb74b160d2ba0da3c166f53d371a7cf63aa40c6a5af839afec6490f9386",
+    "contact_frame": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-03/arslan-dusus.gif",
+    "frames": 6,
+    "source_sha256": "01899344845c9b68c92d0744c484cfddad03188651a57f484beadbdd0dfd198a",
+    "contact_frame": null
+  }
+]

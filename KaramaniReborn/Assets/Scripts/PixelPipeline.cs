@@ -17,6 +17,8 @@ namespace KaramaniReborn
         public Camera display, world;
         public RenderTexture worldTarget, pixelTarget;
         public int PaletteCount { get; private set; }
+        public int RenderCount { get; private set; }   // performans koşusunda gerçek çizim kanıtı
+        public int WorldSampling { get; private set; } = Supersample;
         public static int Zone { get; private set; }   // etkin bölge görünümü (HD karakterlerin renk ayarı için)
         Material post, screen;
         static bool rendering;
@@ -58,6 +60,20 @@ namespace KaramaniReborn
             return shader;
         }
 
+        // Dünya 720x540 kalır; yalnız küçültmeden önceki çizimin örnek sayısı değişir.
+        public void SetSampling(int samples)
+        {
+            if (samples != 2 && samples != Supersample) throw new System.ArgumentOutOfRangeException(nameof(samples));
+            if (samples == WorldSampling) return;
+            WorldSampling = samples;
+            world.targetTexture = null;
+            var previous = worldTarget; previous.Release();
+            if (Application.isPlaying) Destroy(previous); else DestroyImmediate(previous);
+            worldTarget = new RenderTexture((Width + 2 * Margin) * samples, (Height + 2 * Margin) * samples, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                { name = "Painted world", filterMode = FilterMode.Bilinear, antiAliasing = 1 };
+            worldTarget.Create(); world.targetTexture = worldTarget; SetLook(Zone);
+        }
+
         public void SetLook(int zone)
         {
             Zone = zone; var look = PixelLook.For(zone);
@@ -68,7 +84,7 @@ namespace KaramaniReborn
             post.SetVectorArray("_PaletteLab", lab); post.SetVectorArray("_PaletteRGB", rgb); post.SetFloat("_PaletteCount", PaletteCount);
             post.SetVector("_Grade", look.grade);
             post.SetVector("_ShadowTint", look.shadowTint); post.SetVector("_LightTint", look.lightTint);
-            post.SetVector("_Look", new Vector4(look.dither, look.chroma, look.vignette, Supersample));
+            post.SetVector("_Look", new Vector4(look.dither, look.chroma, look.vignette, WorldSampling));
         }
 
         void OnWillRenderObject()
@@ -80,6 +96,7 @@ namespace KaramaniReborn
         // Ekran kamerası çizilmeden hemen önce dünyayı piksel hedefine çizer (yakalamalarda da çalışır)
         public void Render()
         {
+            RenderCount++;
             rendering = true;
             try
             {
@@ -121,6 +138,16 @@ namespace KaramaniReborn
     // ortak vurgu rampaları. Sahne bu paletin dışında renk üretemez.
     public sealed class PixelLook
     {
+        // Saf renk hesabı: aynı piksel işlemi, büyük atlaslarda en çok dört işçiye bölünür.
+        // Texture/Sprite API'leri ana iş parçacığında kalır; küçük dizilerde görev masrafı yoktur.
+        static void Pixels(int length, System.Action<int, int> work)
+        {
+            if (length < 262144 || System.Environment.ProcessorCount < 2) { work(0, length); return; }
+            const int block = 8192;
+            System.Threading.Tasks.Parallel.For(0, (length + block - 1) / block,
+                new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = System.Math.Min(4, System.Environment.ProcessorCount) },
+                b => work(b * block, System.Math.Min(length, (b + 1) * block)));
+        }
         public string[] ramp;
         public Vector4 grade;            // pozlama, doygunluk, kontrast, kontrast merkezi
         public Color shadowTint = Color.white, lightTint = Color.white;
@@ -171,9 +198,20 @@ namespace KaramaniReborn
             var colors = Palette(out var bias); var labs = new Vector4[colors.Length];
             for (int i = 0; i < colors.Length; i++) labs[i] = PixelPipeline.Oklab(colors[i].linear);
             var result = new Color[pixels.Length];
+            // Menü resmindeki aynı RGBA rengi aynı sonucu verir; palet aramasını her tekrarda yapma.
+            var lookup = new System.Collections.Generic.Dictionary<Color, int>();
+            var unique = new System.Collections.Generic.List<Color>(); var indices = new int[pixels.Length];
             for (int p = 0; p < pixels.Length; p++)
             {
-                Vector3 g = new Vector3(pixels[p].r, pixels[p].g, pixels[p].b) * grade.x;
+                if (!lookup.TryGetValue(pixels[p], out int index)) { index = unique.Count; unique.Add(pixels[p]); lookup.Add(pixels[p], index); }
+                indices[p] = index;
+            }
+            var graded = new Color[unique.Count];
+            Pixels(unique.Count, (from, to) =>
+            {
+            for (int p = from; p < to; p++)
+            {
+                Vector3 g = new Vector3(unique[p].r, unique[p].g, unique[p].b) * grade.x;
                 float luma = Vector3.Dot(g, new Vector3(.299f, .587f, .114f));
                 float colorfulness = Mathf.Max(g.x, Mathf.Max(g.y, g.z)) - Mathf.Min(g.x, Mathf.Min(g.y, g.z));
                 float keep = Smooth(.42f, .72f, colorfulness) * Smooth(.55f, .88f, luma);
@@ -189,8 +227,10 @@ namespace KaramaniReborn
                     float d = e.x * e.x + chroma * (e.y * e.y + e.z * e.z) + bias[k];
                     if (d < best) { best = d; pick = k; }
                 }
-                result[p] = colors[pick];
+                graded[p] = colors[pick];
             }
+            });
+            for (int p = 0; p < pixels.Length; p++) result[p] = graded[indices[p]];
             var tex = new Texture2D(width, height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             tex.SetPixels(result); tex.Apply(); return tex;
         }
@@ -199,7 +239,9 @@ namespace KaramaniReborn
         public Color32[] GradeOnly(Color32[] pixels)
         {
             var result = new Color32[pixels.Length];
-            for (int p = 0; p < pixels.Length; p++)
+            Pixels(pixels.Length, (from, to) =>
+            {
+            for (int p = from; p < to; p++)
             {
                 var px = pixels[p];
                 if (px.a == 0) { result[p] = px; continue; }
@@ -213,6 +255,7 @@ namespace KaramaniReborn
                 var tint = Color.Lerp(shadowTint, lightTint, Smooth(.04f, .7f, luma));
                 result[p] = new Color32((byte)(Mathf.Clamp01(g.x * tint.r) * 255 + .5f), (byte)(Mathf.Clamp01(g.y * tint.g) * 255 + .5f), (byte)(Mathf.Clamp01(g.z * tint.b) * 255 + .5f), px.a);
             }
+            });
             return result;
         }
 

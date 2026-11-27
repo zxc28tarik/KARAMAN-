@@ -1,0 +1,107 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/04.gif",
+    "frames": 4,
+    "source_sha256": "225c4c7ec8471e30977db67af2d3ce1909a02617ea57f61a26cc56f44d69c0a0",
+    "timing_seconds": null
+  },
+  {
+    "clip": "walk",
+    "source": "duzeltme-01/buyucu-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "f2212d12d55b91327b3992d4a67e74efba946b62657a500fa8d43993f34c6273",
+    "timing_seconds": null
+  },
+  {
+    "clip": "staff",
+    "source": "duzeltme-04/buyucu-asa-kombosu.gif",
+    "frames": 8,
+    "source_sha256": "a26930d0130a1e0e94edac6062c4ba09ed1fe6afde73777c7176a5b3e315f374",
+    "timing_seconds": [
+      0,
+      0.15,
+      0.3,
+      0.75,
+      0.86,
+      0.93,
+      1.05,
+      1.17,
+      1.3
+    ]
+  },
+  {
+    "clip": "slam",
+    "source": "duzeltme-02/buyucu-asa-darbe.gif",
+    "frames": 6,
+    "source_sha256": "ea50f46284257b7df8e9c2c430bcdd013b119cfb939fd9a1ac36fd07442d52eb",
+    "timing_seconds": [
+      0,
+      0.22,
+      0.5,
+      0.62,
+      0.82,
+      1.02,
+      1.22
+    ]
+  },
+  {
+    "clip": "flame",
+    "source": "duzeltme-03/buyucu-zemin-alevi.gif",
+    "frames": 6,
+    "source_sha256": "0ba22d46506b3772ec8a59cca9ee24cf33df19d4f3f22c8d23ea652e1439c24d",
+    "timing_seconds": [
+      0,
+      0.3,
+      0.65,
+      0.9,
+      0.95,
+      1.2,
+      1.45
+    ]
+  },
+  {
+    "clip": "orbs",
+    "source": "duzeltme-02/buyucu-kure-atimi.gif",
+    "frames": 6,
+    "source_sha256": "fadc01a829309f28ab8a780e3e6f73eac9c367e9b9b7eeff9ce77826eff944a8",
+    "timing_seconds": [
+      0,
+      0.3,
+      0.65,
+      1,
+      1.05,
+      1.3,
+      1.55
+    ]
+  },
+  {
+    "clip": "teleport",
+    "source": "duzeltme-03/buyucu-isinlanma.gif",
+    "frames": 6,
+    "source_sha256": "87bb5ecc6a66b87850a1e787d33b43880c2fdf92086b5b70d34514153e8bd84a",
+    "timing_seconds": [
+      0,
+      0.12,
+      0.24,
+      0.35,
+      0.4,
+      0.6,
+      0.75
+    ]
+  },
+  {
+    "clip": "hurt",
+    "source": "on-test/onizlemeler/06.gif",
+    "frames": 3,
+    "source_sha256": "4a58fdf10bb6be3b5fc2c1f3df9cb667d88e7e749991b96fdeb6e70f00f89323",
+    "timing_seconds": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-03/buyucu-olum-asa.gif",
+    "frames": 6,
+    "source_sha256": "93f0b8bcc47570cfbc73abeeb55799c9801380960ece1e424da570bead03dff3",
+    "timing_seconds": null
+  }
+]

@@ -1,0 +1,7 @@
+# Kara Murad HD-04 — source integration
+
+- 90 source poses + 2 provisional reused poses; 15 authored/assembled groups plus 30 aliases. 2550×3500 RGBA, 50 PPU; nominal standing height 208 px / 50 = 4.16 world units (1.6× the HD hero's 2.6 units).
+- Two separate visual phases; phase 2 uses guard walk, hurt, charge and grab. Recharge uses the same artwork with its own timing. Phase-change throwpala remains unsuffixed. Existing damage, speed, combat profile and AI unchanged.
+- Combo/fists boundaries are matched to original combat hitTimes; source art does not depict three distinct textbook strikes perfectly. Charge visuals run according to attack clock; actual contact depends on distance. Grab and quake use existing unarmed art even in phase 1; charge also lacks a visible pala. These are source limitations, not changes to mechanics.
+- The original armed idle sheet was unarmed; use the armed reference as a single stationary pose (top plume slightly cropped in source). Final phase death is NOT available: reuse an unarmed recoil and kneeling pose, no sword reappears. Armed collapse retained for phase 1. The independent thrown pala, dust/rock effects are not imported; original game effects unchanged. Several clips use GIF previews rather than full-res PNG. No new art generated.
+- Static validation only. Unity Editor tests added and connected to EnemyTests; not run here (Unity unavailable). No Windows executable rebuilt. Rebuild on Unity 6000.6.0f1 before play-testing.

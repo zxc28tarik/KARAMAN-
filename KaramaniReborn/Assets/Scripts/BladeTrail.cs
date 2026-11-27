@@ -19,7 +19,6 @@ namespace KaramaniReborn
         struct Sample { public Vector2 root, tip; public float age; }
         public float lifetime = .13f;
         public Color color;
-        public int Count => samples.Count;
 
         public BladeTrail(Transform parent, Color trailColor, int sortingOrder)
         {
@@ -42,8 +41,6 @@ namespace KaramaniReborn
             if (emit) samples.Add(new Sample { root = root, tip = tip });
             Rebuild();
         }
-
-        public void Clear() { samples.Clear(); mesh.Clear(); }
 
         void Rebuild()
         {

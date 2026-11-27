@@ -10,6 +10,7 @@ namespace KaramaniReborn
         public const float Aspect = 4f / 3;
         public const float OrthographicSize = 10.8f;
         public const float GroundCameraY = 3.15f;   // zemin ekranın alttan ~%25'inde kalır
+        public const float RoomCameraLift = GroundCameraY + 2.25f;   // odada kamera oyuncunun bu kadar üstünde (aynı %25)
         public const int CanvasWidth = 1920, CanvasHeight = 1440;
         public const int RenderWidth = 1440, RenderHeight = 1080;
         public const int MotionWidth = 960, MotionHeight = 720;

@@ -1,0 +1,136 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/35-kaynak.jpg",
+    "frames": 1,
+    "source_sha256": "42e3e465f139b80762fca61ad38e8e026824c54bd436c509fb44b51602430a97",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "idle_guard",
+    "source": "on-test/onizlemeler/65.gif",
+    "frames": 4,
+    "source_sha256": "960a45daf4e018892ebbe4b47e29302ba708fc790be00d3e45c3c6f47a9d3bb0",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "walk",
+    "source": "duzeltme-01/kara-murad-palali-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "1f32152e961a7f048a6fd8ae9a6602dca7d04de782646d0de6e0e05ee378883e",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "walk_guard",
+    "source": "duzeltme-01/kara-murad-gard-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "e54d2b3c196702da3f577d4eadc01b7dd2cdff2ddf9a66dd494a749769c16c11",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "combo",
+    "source": "duzeltme-01/kara-murad-pala-kombo.gif",
+    "frames": 10,
+    "source_sha256": "060e2a674394aa03b48e801a7a42f08dd0bef17412f94572334c20e8b256d209",
+    "contact_frame": null,
+    "contact_frames": [
+      2,
+      5,
+      6
+    ]
+  },
+  {
+    "clip": "charge",
+    "source": "duzeltme-04/kara-murad-omuz-hucumu.gif",
+    "frames": 6,
+    "source_sha256": "a72d3b15a775d6f60ee3f7d6c3f8f8d0a5c1ae7111011486b6f17e21b26d3456",
+    "contact_frame": 2,
+    "contact_frames": null
+  },
+  {
+    "clip": "grab",
+    "source": "duzeltme-04/kara-murad-tek-elle.gif",
+    "frames": 7,
+    "source_sha256": "d5f80f8e08918e53d01265e18d67a3764866a820375e0203286ce7e15ff2e6a0",
+    "contact_frame": 2,
+    "contact_frames": null
+  },
+  {
+    "clip": "quake",
+    "source": "duzeltme-02/kara-murad-yer-darbesi.gif",
+    "frames": 7,
+    "source_sha256": "cfdbccbcd33aad0a3a2bd7c51b05878e94d6074fc71ec161fac4e335e2b9bbf1",
+    "contact_frame": 3,
+    "contact_frames": null
+  },
+  {
+    "clip": "throwpala",
+    "source": "duzeltme-02/kara-murad-pala-firlatma.gif",
+    "frames": 5,
+    "source_sha256": "8991672f98a36052501122b242bd3b8a530b34efef5d16891576125772f19843",
+    "contact_frame": 3,
+    "contact_frames": null
+  },
+  {
+    "clip": "fists",
+    "source": "duzeltme-04/kara-murad-yumruk-kombo.gif",
+    "frames": 8,
+    "source_sha256": "4a1d72a3c2075d2eb0ab890f3e29a0f4b61bd6e049b6ca915f4039c6b919ee83",
+    "contact_frame": null,
+    "contact_frames": [
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "clip": "charge_guard",
+    "source": "duzeltme-04/kara-murad-garda-hucum.gif",
+    "frames": 6,
+    "source_sha256": "f29137cc1160adaf945b6247aa60493b0d50bc349688b72693174d76c058dac5",
+    "contact_frame": 2,
+    "contact_frames": null
+  },
+  {
+    "clip": "grab_guard",
+    "source": "duzeltme-04/kara-murad-cift-elle.gif",
+    "frames": 8,
+    "source_sha256": "5056531e09092547074636814763d085f66a56c90a01d4c3144f5008bc7c7714",
+    "contact_frame": 2,
+    "contact_frames": null
+  },
+  {
+    "clip": "hurt",
+    "source": "on-test/onizlemeler/73.gif",
+    "frames": 3,
+    "source_sha256": "03ba6390a72a02d0e3c6ddc6e41d60bcc34390b65604df6ec91d5a58e80f0275",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "hurt_guard",
+    "source": "on-test/onizlemeler/72.gif",
+    "frames": 3,
+    "source_sha256": "8ea89745e1949ae81d4a7ce1155f3c56f7b16174740c5f13f8645731c20aa693",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-04/kara-murad-palali-cokus.gif",
+    "frames": 6,
+    "source_sha256": "c63549666b4ac1a8854b803726180398428639e7a69f4906a0280fb35b0d3f03",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "dead_guard",
+    "frames": 2,
+    "source": "existing hurt_guard[0] + grab_guard[5]",
+    "provisional": true
+  }
+]

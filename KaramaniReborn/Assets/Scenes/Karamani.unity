@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1739195856
+--- !u!1 &1524882896
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1739195858}
-  - component: {fileID: 1739195857}
+  - component: {fileID: 1524882898}
+  - component: {fileID: 1524882897}
   m_Layer: 0
   m_Name: Karamani Reborn
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1739195857
+--- !u!114 &1524882897
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739195856}
+  m_GameObject: {fileID: 1524882896}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3411920ed12bd00439b9b61f2d2fa6e9, type: 3}
@@ -156,15 +156,17 @@ MonoBehaviour:
   photoMode: 0
   reviewMode: 0
   journeyComplete: 0
+  mapView: 0
   selectedZone: 0
+  selectedCard: 0
   chapterTime: 0
---- !u!4 &1739195858
+--- !u!4 &1524882898
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739195856}
+  m_GameObject: {fileID: 1524882896}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -177,4 +179,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1739195858}
+  - {fileID: 1524882898}

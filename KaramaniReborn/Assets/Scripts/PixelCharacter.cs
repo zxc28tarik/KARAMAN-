@@ -14,7 +14,7 @@ namespace KaramaniReborn
     public sealed class PixelCharacter
     {
 #pragma warning disable CS0649 // JsonUtility doldurur
-        [Serializable] sealed class FrameData { public float[] bladeRoot = new float[2], bladeTip = new float[2]; public float plantedN = -999, plantedF = -999; }
+        [Serializable] sealed class FrameData { public float[] bladeRoot = new float[2], bladeTip = new float[2], grip = new float[2]; public float plantedN = -999, plantedF = -999; }
         [Serializable] sealed class ClipData { public string name; public int start, count; public float[] bounds = new float[0]; public float stride; }
         [Serializable] sealed class SheetData { public int frameWidth, frameHeight, pivotX, pivotY, columns; public float pixelsPerUnit; public FrameData[] frames; public ClipData[] clips; }
 #pragma warning restore CS0649
@@ -47,6 +47,7 @@ namespace KaramaniReborn
         public readonly Transform root;
         public readonly BladeTrail trail;
         public readonly string variant;
+        readonly string hdVariant;
         readonly SpriteRenderer body, shadow;
         readonly Sheet pixel;
         Sheet hd; int hdZone = -1;
@@ -72,8 +73,12 @@ namespace KaramaniReborn
         public int FallbackFrames { get; private set; }
         public bool HasHd => hd != null;
         public bool HdActive => sheet == hd;
+        public string HdVariant => hdVariant;
         public string Clip => clip;
         public int Frame => frame;
+        public string PreviewClip { get; set; }
+        public float PreviewProgress { get; set; }
+        public float HoverOffset { get; private set; }
         float Ppu => sheet.data.pixelsPerUnit;
         FrameData Current => sheet.data.frames[frame];
         public Vector2 BladeRoot => World(Current.bladeRoot);
@@ -92,8 +97,13 @@ namespace KaramaniReborn
         public PixelCharacter(Actor actor, Transform parent)
         {
             variant = actor.player ? "hero" : EnemyProfile.For(actor.role).sheet;
-            pixel = Load(variant, true); hd = TryLoad("hd/" + variant); sheet = pixel;
-            var go = new GameObject(actor.player ? "Karamani · Pixel Character" : actor.role + " · Pixel Character");
+            pixel = Load(variant, true);
+            // Her rol kendi HD çizimini alır; hazır olmayan rollerde mevcut ortak sayfa yedeği korunur.
+            hdVariant = actor.player ? actor.IsAlmos ? "hd/almos" : "hd/hero" : "hd/" + actor.role.ToString().ToLowerInvariant();
+            hd = TryLoad(hdVariant);
+            if (hd == null && variant != "archer") { hdVariant = "hd/" + variant; hd = TryLoad(hdVariant); }
+            sheet = pixel;
+            var go = new GameObject(actor.player ? actor.IsAlmos ? "Álmos · HD Character" : "Karamani · Pixel Character" : actor.role + " · Pixel Character");
             root = go.transform; root.SetParent(parent, false);
             body = go.AddComponent<SpriteRenderer>(); body.sortingOrder = actor.player ? 142 : 140;
             if (!material) material = new Material(Resources.Load<Shader>("Shaders/PaintedSprite")) { name = "Pixel character" };
@@ -123,6 +133,7 @@ namespace KaramaniReborn
         {
             string key = variant + "@" + zone;
             if (sheets.TryGetValue(key, out var cached) && cached.texture) return cached;
+            long gradeStart = System.Diagnostics.Stopwatch.GetTimestamp();
             // yalnız etkin bölgenin kopyası tutulur (HD sayfa büyük: her kopya ~30 MB)
             foreach (var old in new List<string>(sheets.Keys))
                 if (old.StartsWith(variant + "@"))
@@ -142,6 +153,7 @@ namespace KaramaniReborn
                 s.sprites[i].name = o.name;
             }
             foreach (var c in source.clips) s.clips[c.Key] = c.Value;
+            RuntimePerformance.GradeMs += (System.Diagnostics.Stopwatch.GetTimestamp() - gradeStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
             return sheets[key] = s;
         }
 
@@ -196,10 +208,23 @@ namespace KaramaniReborn
             if (hd != null && hdZone != PixelPipeline.Zone && hd.texture.isReadable)
             {
                 bool active = sheet == hd;
-                hd = Graded(TryLoad("hd/" + variant), "hd/" + variant, hdZone = PixelPipeline.Zone);
+                hd = Graded(TryLoad(hdVariant), hdVariant, hdZone = PixelPipeline.Zone);
                 if (active) sheet = hd;
             }
             string wanted = Pick(actor, out var timing, out float value);
+            // Arslan's burning flag persists in phase two locomotion and reactions.
+            // Explicit attacks (including ignite) retain their own authored timing.
+            if (!actor.player && actor.role == EnemyRole.Arslan && actor.phase > 1 && hd != null && hd.clips.ContainsKey(wanted + "_burn"))
+                wanted += "_burn";
+            // Murad's phase change must keep its own transition; phase two never reuses armed locomotion.
+            if (!actor.player && actor.role == EnemyRole.KaraMurad && actor.phase > 1 && hd != null)
+            {
+                if (wanted == "charge" && actor.attack != null && actor.attack.name == "recharge" && hd.clips.ContainsKey("recharge_guard"))
+                    wanted = "recharge_guard";
+                else if (hd.clips.ContainsKey(wanted + "_guard")) wanted += "_guard";
+            }
+            if (actor.IsAlmos && PreviewClip != null && hd != null && hd.clips.ContainsKey(PreviewClip))
+            { wanted = PreviewClip; timing = Timing.Progress; value = PreviewProgress; }
             string name;
             var use = pixel;
             if (hd != null && (hd.clips.ContainsKey(wanted) || HdAliases.TryGetValue(wanted, out var alias) && hd.clips.ContainsKey(alias)))
@@ -226,14 +251,32 @@ namespace KaramaniReborn
             if (timing != Timing.Distance) anchor[0] = anchor[1] = float.NaN;
 
             // HD asılma / tırmanma kareleri kenar noktasına göre çizildi: karakter kenarın köşesinde durur
-            bool ledgeClip = sheet == hd && (clip == "hang" || clip == "climb");
+            bool ledgeClip = !actor.IsAlmos && sheet == hd && (clip == "hang" || clip == "climb");
             origin = PixelPipeline.Snap(ledgeClip ? actor.ledge : actor.position);
+            if (actor.IsAlmos && PreviewClip == null && actor.state is ActionState.Hang or ActionState.Climb)
+            {
+                Vector2 grip = actor.ledge - new Vector2(Current.grip[0] * face, Current.grip[1]) / Ppu;
+                origin = PixelPipeline.Snap(actor.state == ActionState.Climb ? Vector2.Lerp(grip, actor.position, actor.Progress) : grip);
+            }
+            HoverOffset = actor.IsAlmos && clip == "hover" && (PreviewClip == "hover" || PreviewClip == null && actor.grounded && actor.state is ActionState.Idle or ActionState.Move && actor.visualSeconds <= 0)
+                ? Mathf.Min(actor.hoverLimit, .16f + .04f * Mathf.Sin(clock * 2.2f)) : 0;
+            origin += Vector2.up * HoverOffset;
+            origin = PixelPipeline.Snap(origin);
             root.position = origin;
             root.localScale = new Vector3(face, 1, 1);
             root.localRotation = Quaternion.identity;
             body.sprite = sheet.sprites[frame];
             Color tint = Color.white;
+            if (actor.role == EnemyRole.RuhKurdu && !actor.player) tint = new Color(.55f, .68f, 1f, .6f);   // ruh kurdu: yarı saydam
+            else if (actor.role == EnemyRole.Kircil && actor.phase > 1 && !actor.player) tint = new Color(1f, .5f, .45f);   // kan ritüeli: kızıl hale
+            else if (actor.role == EnemyRole.KaraDis && !actor.player && actor.attack != null && (actor.attack.spell || actor.attack.kind == AttackKind.SkyFire) && actor.state == ActionState.Light)
+                tint = new Color(1f, .62f, .55f);   // Kara Diş büyü yaparken: gözleri ve göğsündeki dövme kızıl parlar
+            else if (actor.role == EnemyRole.KaraDis && !actor.player && actor.attack != null && actor.attack.kind == AttackKind.Rage)
+                tint = Color.Lerp(new Color(1f, .55f, .45f), new Color(1f, .3f, .2f), .5f + .5f * Mathf.Sin(actor.stateTime * 18));   // kükreme: dövme alevlenir (nabız gibi)
+            else if (actor.role == EnemyRole.KaraDis && !actor.player && actor.phase > 1)
+                tint = new Color(1f, .84f, .8f);   // ikinci evre: dövme sönmez, hafif kızıl kalır
             if (actor.Dead) tint = Color.Lerp(tint, new Color(.34f, .34f, .38f, .35f), Mathf.Clamp01(actor.stateTime / 3));
+            if (actor.perched) tint = new Color(.2f, .2f, .26f, .5f);   // pusuda: karanlıkta, yarı saydam; yalnız gözler parlar
             body.color = tint;
             ApplyLight(actor);
 
@@ -246,7 +289,7 @@ namespace KaramaniReborn
             // HD karelerde savurma izi çizimin içinde (hareket lekesi); ek iz yalnız piksel karelerde
             trail.Step(Vector2.Lerp(BladeRoot, BladeTip, .3f), BladeTip, sheet != hd && slash && (diving || p > windEnd * .8f && p < strikeEnd + .07f), dt);
             shadow.transform.position = new Vector3(actor.position.x, actor.position.y + .005f, 0);
-            shadow.color = new Color(0, 0, 0, actor.grounded ? .7f : .22f);
+            shadow.color = new Color(0, 0, 0, actor.perched ? 0 : actor.grounded ? HoverOffset > 0 ? .35f : .7f : .22f);
         }
 
         // Durum → klip. Saldırılar oyun zamanlamasıyla (Progress) birebir ilerler; yürüyüş katedilen
@@ -255,10 +298,37 @@ namespace KaramaniReborn
         {
             // Düşman saldırıları: tanımdaki klip, saldırının ilerleyişiyle; yer tutucu sayfada yoksa genel saldırı / atış karesi
             fallback = "idle";
+            if (a.IsAlmos && a.visualSeconds > 0 && !a.Dead && a.state != ActionState.Hurt)
+            { timing = Timing.Progress; value = 1 - a.visualSeconds / a.visualDuration; return a.visualClip; }
+            if (a.IsAlmos && a.grounded && a.state is ActionState.Idle or ActionState.Move)
+            {
+                timing = Timing.Progress;
+                if (landTimer > 0) { value = 1 - landTimer / .1f; return "land"; }
+                if (a.skid > 0) { value = 1 - a.skid / .26f; return "stop"; }
+                timing = Timing.Loop; value = 5; return "hover";
+            }
+            if (a.IsAlmos && !a.grounded && a.state == ActionState.Light)
+            { timing = Timing.Progress; value = a.Progress; return "air_attack"; }
+            if (a.IsAlmos && a.state == ActionState.Hurt && a.duration >= .7f)
+            {
+                timing = Timing.Progress;
+                value = a.Progress < .65f ? a.Progress / .65f : (a.Progress - .65f) / .35f;
+                return a.Progress < .65f ? "knockdown" : "getup";
+            }
+            // Pusuda bekleyen (uyarı sırasında da): çömelmiş bekleme klibi; yer tutucu sayfada yoksa bekleme karesi
+            if (a.perched) { timing = Timing.Loop; value = 7; return "ambush"; }
             if (!a.player && a.attack != null && (a.state is ActionState.Light or ActionState.Shoot or ActionState.Dodge))
             {
                 timing = Timing.Progress; value = a.Progress;
                 fallback = a.state == ActionState.Light ? "light1" : a.state == ActionState.Shoot ? "shoot" : "hurt";
+                // Kurtbas's leap height is driven by physics; select the landing art only on actual contact.
+                if (a.role == EnemyRole.Kurtbas && hd != null && hd.clips.ContainsKey("leapslam") && a.attack.kind == AttackKind.LeapSlam)
+                {
+                    if (!a.attackConnected) { value = 0; return "slam_ready"; }
+                    if (a.strike < 0) value = Mathf.Clamp01((a.stateTime - a.attack.windup) / .8f) * (3f / 7f - .0001f);
+                    else value = (3.01f + 3.98f * Mathf.Clamp01((a.stateTime - a.attack.windup - .8f) / .8f)) / 7f;
+                    return "leapslam";
+                }
                 return a.attack.clip;
             }
             timing = Timing.Progress; value = a.Progress;
@@ -267,6 +337,8 @@ namespace KaramaniReborn
                 case ActionState.Dead: value = Mathf.Clamp01(a.stateTime / .75f); return "dead";
                 case ActionState.Hang: timing = Timing.Loop; value = 2.5f; return "hang";
                 case ActionState.Climb: return "climb";
+                // İp: yer tutucu olarak tırmanış klibi; tırmanırken döner, dururken ilk karede kalır
+                case ActionState.Rope: timing = Timing.Loop; value = Mathf.Abs(a.velocity.y) > .1f ? 8 : 0; return "climb";
                 case ActionState.Hurt: return "hurt";
                 case ActionState.Heal: return "heal";
                 case ActionState.Spirit: return "spirit";
@@ -286,7 +358,7 @@ namespace KaramaniReborn
                 return a.velocity.y > 2.2f ? "rise" : a.velocity.y > -2.2f ? "apex" : "fall";
             }
             if (landTimer > 0) { value = 1 - landTimer / .1f; return "land"; }
-            if (a.skid > 0) { timing = Timing.Loop; value = 10; return "skid"; }
+            if (a.skid > 0) { value = 1 - a.skid / .26f; return "skid"; }
             if (a.state == ActionState.Move && Mathf.Abs(a.velocity.x) > .12f)
             { timing = Timing.Distance; return Mathf.Abs(a.velocity.x) > 3f ? "run" : "walk"; }
             timing = Timing.Loop; value = 7; return "idle";

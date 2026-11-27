@@ -1,0 +1,558 @@
+{
+  "frameWidth": 219,
+  "frameHeight": 140,
+  "pivotX": 81,
+  "pivotY": 4,
+  "columns": 8,
+  "pixelsPerUnit": 50.0,
+  "frames": [
+    {
+      "bladeRoot": [
+        6.0,
+        49.0
+      ],
+      "bladeTip": [
+        44.0,
+        33.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        49.0
+      ],
+      "bladeTip": [
+        42.0,
+        32.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        48.0
+      ],
+      "bladeTip": [
+        45.0,
+        31.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        50.0
+      ],
+      "bladeTip": [
+        45.0,
+        32.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.203,
+        49.693
+      ],
+      "bladeTip": [
+        44.203,
+        34.693
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.867,
+        48.046
+      ],
+      "bladeTip": [
+        35.867,
+        30.046
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.99,
+        55.723
+      ],
+      "bladeTip": [
+        32.99,
+        34.723
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.118,
+        40.551
+      ],
+      "bladeTip": [
+        23.118,
+        69.551
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.57,
+        62.968
+      ],
+      "bladeTip": [
+        20.57,
+        30.968
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.428,
+        40.788
+      ],
+      "bladeTip": [
+        32.428,
+        26.788
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        5.172,
+        49.252
+      ],
+      "bladeTip": [
+        33.172,
+        35.252
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        7.744,
+        29.677
+      ],
+      "bladeTip": [
+        50.744,
+        36.677
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        25.807,
+        85.457
+      ],
+      "bladeTip": [
+        50.389,
+        131.919
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        -15.901,
+        116.062
+      ],
+      "bladeTip": [
+        27.859,
+        129.299
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        32.015,
+        46.658
+      ],
+      "bladeTip": [
+        69.293,
+        30.99
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        22.509,
+        44.876
+      ],
+      "bladeTip": [
+        61.137,
+        27.317
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        -17.073,
+        63.296
+      ],
+      "bladeTip": [
+        -51.109,
+        40.876
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        34.641,
+        99.855
+      ],
+      "bladeTip": [
+        61.114,
+        128.488
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        22.589,
+        49.468
+      ],
+      "bladeTip": [
+        58.786,
+        31.91
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        14.008,
+        46.502
+      ],
+      "bladeTip": [
+        40.48,
+        33.266
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        33.0
+      ],
+      "bladeTip": [
+        21.0,
+        38.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        42.0
+      ],
+      "bladeTip": [
+        80.0,
+        65.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.5,
+        40.0
+      ],
+      "bladeTip": [
+        19.5,
+        40.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        43.0
+      ],
+      "bladeTip": [
+        20.0,
+        40.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        54.0
+      ],
+      "bladeTip": [
+        42.0,
+        45.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        7.0,
+        33.0
+      ],
+      "bladeTip": [
+        21.0,
+        39.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        36.0
+      ],
+      "bladeTip": [
+        41.0,
+        24.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        40.0
+      ],
+      "bladeTip": [
+        49.0,
+        24.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        38.0
+      ],
+      "bladeTip": [
+        44.0,
+        19.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        13.0,
+        59.0
+      ],
+      "bladeTip": [
+        26.0,
+        50.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        6.0,
+        28.0
+      ],
+      "bladeTip": [
+        35.0,
+        9.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        8.0,
+        39.0
+      ],
+      "bladeTip": [
+        71.0,
+        7.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        15.0,
+        16.0
+      ],
+      "bladeTip": [
+        71.0,
+        15.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        15.0,
+        20.0
+      ],
+      "bladeTip": [
+        131.0,
+        6.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "start": 0,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "walk",
+      "start": 4,
+      "count": 8,
+      "bounds": [],
+      "stride": 54.0
+    },
+    {
+      "name": "combo",
+      "start": 12,
+      "count": 8,
+      "bounds": [
+        0,
+        0.1346153846153846,
+        0.2692307692307692,
+        0.36153846153846153,
+        0.5230769230769231,
+        0.6153846153846154,
+        0.7076923076923077,
+        0.8615384615384616,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "lunge",
+      "start": 20,
+      "count": 6,
+      "bounds": [
+        0,
+        0.3333333333333333,
+        0.39999999999999997,
+        0.47777777777777775,
+        0.5555555555555556,
+        0.7777777777777777,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "hurt",
+      "start": 26,
+      "count": 3,
+      "bounds": [
+        0,
+        0.15,
+        0.8,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "dead",
+      "start": 29,
+      "count": 5,
+      "bounds": [
+        0,
+        0.15,
+        0.34,
+        0.54,
+        0.76,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "run",
+      "start": 4,
+      "count": 8,
+      "bounds": [],
+      "stride": 54.0
+    },
+    {
+      "name": "rise",
+      "start": 20,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "apex",
+      "start": 20,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "fall",
+      "start": 20,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "land",
+      "start": 20,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "block",
+      "start": 0,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "light1",
+      "start": 12,
+      "count": 8,
+      "bounds": [
+        0,
+        0.1346153846153846,
+        0.2692307692307692,
+        0.36153846153846153,
+        0.5230769230769231,
+        0.6153846153846154,
+        0.7076923076923077,
+        0.8615384615384616,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "shoot",
+      "start": 0,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    }
+  ]
+}

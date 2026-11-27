@@ -10,9 +10,11 @@ namespace KaramaniReborn
         public readonly List<Actor> enemies = new();
         public readonly List<Projectile> projectiles = new();
         // Çağrılan düşmanlar döngü bittikten sonra doğar (liste dolaşılırken değiştirilmez)
-        readonly List<(Vector2 at, EnemyRole role)> spawnQueue = new();
-        // Bölümlerin sonundaki ağalar (bölüm sırasıyla)
-        public static readonly EnemyRole[] ZoneBosses = { EnemyRole.Arslan, EnemyRole.KorDemir, EnemyRole.Kurtbas, EnemyRole.KaraMurad };
+        readonly List<(Vector2 at, EnemyRole role, float speedMul)> spawnQueue = new();
+        // Doğrusal bölümlerin sonundaki kapı bekçileri (bölüm sırasıyla); null: bekçi yok. Yağma Yolu'nun (4) kapısı son dalga
+        // ölünce, Sisli Koru'nunki (5) hemen açıktır. Mağarada (6) bekçiler oda haritasındadır (Kırçıl, Çatal, Kara Diş);
+        // buradaki Kara Diş yalnız bölümün boss adıyla eşleşir, doğrusal olarak doğmaz
+        public static readonly EnemyRole?[] ZoneBosses = { EnemyRole.Arslan, EnemyRole.KorDemir, EnemyRole.Kurtbas, EnemyRole.KaraMurad, null, null, EnemyRole.KaraDis };
         public readonly ZoneDefinition zone;
         public readonly Effects effects;
         public readonly Transform actorsRoot;
@@ -23,48 +25,88 @@ namespace KaramaniReborn
         public int kills;
         public Action<string> sound;
         public Action checkpointSaved;
+        public AlmosChapter chapter;
         readonly float[] shrines = { 2, 21, 39 };
         readonly HashSet<int> shrineVisits = new();
+        // Tükenen pusu noktaları: pusucu atlayıp indi ya da öldü; o noktaya bir daha pusucu doğmaz
+        readonly HashSet<int> spentPerches = new();
         float dustClock, ghostClock, attackDirector;
+        // Doğan düşman sayısı: kimlikler bundan (odada düşmanlar kalkıp doğsa da kimlik tekrar etmez)
+        int spawned;
         int heardSteps;
         readonly System.Random rng;
-        public enum ShotKind { Pistol, Arrow, Bullet, VolleyMark, VolleyArrow, Wave, Orb, Fire, Grenade }
+        public enum ShotKind { Pistol, Arrow, Bullet, VolleyMark, VolleyArrow, Wave, Orb, Fire, Grenade, Thorn, CurseCall, FireCall, Fireball }
         // Ateşte: genişlik ve bir sonraki yakışa kalan süre; humbarada: düşeceği yer ve saldırının tanımı
-        public sealed class Projectile { public ShotKind kind; public Vector2 position, velocity; public bool friendly, red; public float life, delay, damage; public SpriteRenderer renderer; public Actor source; public float width, tick; public Vector2 target; public EnemyAttack attack; }
+        public sealed class Projectile { public ShotKind kind; public Vector2 position, velocity; public bool friendly, red; public float life, delay, damage; public SpriteRenderer renderer; public Actor source; public float width, tick, enemyTick; public bool goblinFire; public Vector2 target; public EnemyAttack attack; public bool struck; }
         // Arayüzün göstereceği hasar sayıları
-        public struct DamageEvent { public Vector2 position; public int amount; public bool toPlayer, strong; }
+        public struct DamageEvent { public Vector2 position; public int amount; public bool toPlayer, strong, poison; }
         public readonly List<DamageEvent> damageEvents = new();
 
-        public GameWorld(int index, Transform parent, float checkpointX = 1.7f)
+        // rooms: odalı bölümün haritası (verilmezse bölümün kendisininki; doğrusal bölümlerde null). Odalı bölümde oyuncu
+        // roomId odasının (checkpointX, checkpointY) noktasında başlar; oda yoksa haritanın başlangıcında
+        public GameWorld(int index, Transform parent, float checkpointX = 1.7f, RoomMap rooms = null, RoomProgress roomProgress = null, string roomId = null, float checkpointY = 0)
         {
-            zone = ZoneDefinition.Create(index); rng = new System.Random(1566 + index);
+            zone = ZoneDefinition.Create(index, rooms); rng = new System.Random(1566 + index);
+            if (rooms != null) zone.rooms = rooms;
+            artParent = parent;
             actorsRoot = new GameObject("Actors and projectiles").transform; actorsRoot.SetParent(parent, false);
             effects = new Effects(parent);
             checkpoint = checkpointX;
             player = new Actor { id = 0, player = true, position = new Vector2(checkpointX, zone.floor), maxGuard = 100, guard = 100 };
             new PixelCharacter(player, actorsRoot);
-            foreach (var (x, y, role) in Layout(index)) Spawn(x, y, role);
-            Spawn(50.4f, zone.floor, ZoneBosses[index], true);
+            if (zone.rooms != null) { StartRooms(roomProgress, roomId, checkpointX, checkpointY); return; }
+            foreach (var (x, y, role, perch, bait) in Layout(index))
+            {
+                Actor a;
+                if (perch >= 0 && role == EnemyRole.Pusucu) a = SpawnAmbusher(perch);
+                else { a = Spawn(x, y, role); a.perch = perch; a.bait = bait; }
+                if (WaveZone) waveMembers.Add(a);
+            }
+            if (ZoneBosses[index] is EnemyRole gate) Spawn(50.4f, zone.floor, gate, true);
         }
 
         // Bölge dizilişi (Docs/specs/2026-10-12-enemy-roster-design.md §5): önce insanlar, büyücü Kurt Geçidi'nde ilk kez.
         // Platformlar: 23.5-26.6 (y -0.75), 37.4-40.7 (y -0.85)
-        (float x, float y, EnemyRole role)[] Layout(int index)
+        // 2. kısım (docs/specs/2026-10-12-goblin-part2-design.md §6): perch, ZoneDefinition.perches sırası (-1 = bağlı değil).
+        // Pusucu (perch >= 0) x ve y'yi kullanmaz: pusu noktasında gizli doğar (SpawnAmbusher).
+        // Sisli Koru'da bait: yem Bıçakçı (Actor.bait). Yağma Yolu'nda bu liste 1. dalgadır (sonrakiler Waves)
+        (float x, float y, EnemyRole role, int perch, bool bait)[] Layout(int index)
         {
             float f = zone.floor;
+            (float, float, EnemyRole, int, bool) E(float x, float y, EnemyRole role, int perch = -1, bool bait = false) => (x, y, role, perch, bait);
             return index switch
             {
-                0 => new[] { (10f, f, EnemyRole.Nefer), (18.1f, f, EnemyRole.Spearman), (25.5f, -.75f, EnemyRole.Archer), (35.1f, f, EnemyRole.Nefer), (42.3f, f, EnemyRole.Nefer) },
-                1 => new[] { (10f, f, EnemyRole.Nefer), (20f, f, EnemyRole.Musketeer), (35.1f, f, EnemyRole.Halberdier), (39f, -.85f, EnemyRole.Musketeer), (44f, f, EnemyRole.Nefer) },
-                2 => new[] { (10f, f, EnemyRole.Spearman), (20f, f, EnemyRole.Musketeer), (25.5f, -.75f, EnemyRole.Archer), (35.1f, f, EnemyRole.Halberdier), (39f, -.85f, EnemyRole.Archer), (44f, f, EnemyRole.Sorcerer) },
-                _ => new[] { (10f, f, EnemyRole.Nefer), (18.1f, f, EnemyRole.Spearman), (25.5f, -.75f, EnemyRole.Musketeer), (35.1f, f, EnemyRole.Halberdier), (39f, -.85f, EnemyRole.Archer), (44f, f, EnemyRole.Sorcerer) },
+                0 => new[] { E(10f, f, EnemyRole.Nefer), E(18.1f, f, EnemyRole.Spearman), E(25.5f, -.75f, EnemyRole.Archer), E(35.1f, f, EnemyRole.Nefer), E(42.3f, f, EnemyRole.Nefer) },
+                1 => new[] { E(10f, f, EnemyRole.Nefer), E(20f, f, EnemyRole.Musketeer), E(35.1f, f, EnemyRole.Halberdier), E(39f, -.85f, EnemyRole.Musketeer), E(44f, f, EnemyRole.Nefer) },
+                2 => new[] { E(10f, f, EnemyRole.Spearman), E(20f, f, EnemyRole.Musketeer), E(25.5f, -.75f, EnemyRole.Archer), E(35.1f, f, EnemyRole.Halberdier), E(39f, -.85f, EnemyRole.Archer), E(44f, f, EnemyRole.Sorcerer) },
+                // Yağma Yolu, 1. dalga (spec §8.1): Bıçakçı x3 yolda, Okçu yanmış kervan arabasının üstünde (15-18.5, y -0.85)
+                4 => new[] { E(11f, f, EnemyRole.Bicakci), E(13f, f, EnemyRole.Bicakci), E(21f, f, EnemyRole.Bicakci), E(16.8f, -.85f, EnemyRole.ZehirliOkcu) },
+                // Sisli Koru: platformlar 6.5-9.8, 16.5-20.2, 22.4-25.8 (y -0.45), 33.6-37.2, 41.5-45.5 (y -0.5), 47.8-51; okçular platformda.
+                // Başta iki yem Bıçakçı; üç Pusucu üç dala bağlı
+                5 => new[] { E(5.6f, f, EnemyRole.Bicakci, -1, true), E(7.4f, f, EnemyRole.Bicakci, -1, true), E(10.9f, f, EnemyRole.Pusucu, 0),
+                             E(17.5f, f, EnemyRole.Bicakci), E(24f, -.45f, EnemyRole.ZehirliOkcu), E(31.6f, f, EnemyRole.Pusucu, 1),
+                             E(33f, f, EnemyRole.Bicakci), E(43.5f, -.5f, EnemyRole.ZehirliOkcu), E(46.5f, f, EnemyRole.Bicakci), E(53f, f, EnemyRole.Pusucu, 2) },
+                _ => new[] { E(10f, f, EnemyRole.Nefer), E(18.1f, f, EnemyRole.Spearman), E(25.5f, -.75f, EnemyRole.Musketeer), E(35.1f, f, EnemyRole.Halberdier), E(39f, -.85f, EnemyRole.Archer), E(44f, f, EnemyRole.Sorcerer) },
             };
+        }
+
+        // Pusucu pusu noktasında doğar: gizli (hedef alınamaz), yerçekimsiz. Nokta geçersizse, doluysa ya da tükenmişse
+        // (bağlı pusucu atlayıp indi ya da öldü) doğmaz ve null döner
+        public Actor SpawnAmbusher(int perch)
+        {
+            if (perch < 0 || perch >= zone.perches.Length || spentPerches.Contains(perch)) return null;
+            if (enemies.Exists(e => !e.Dead && e.perched && e.perch == perch)) return null;
+            var at = zone.perches[perch];
+            var a = Spawn(at.x, at.y, EnemyRole.Pusucu);
+            a.perch = perch; a.perched = true; a.velocity = Vector2.zero;
+            a.view.Render(a, 0, clock);
+            return a;
         }
 
         public Actor Spawn(float x, float y, EnemyRole role, bool boss = false)
         {
             var p = EnemyProfile.For(role);
-            var a = new Actor { id = enemies.Count + 1, role = role, boss = boss, position = new Vector2(x, y), face = -1,
+            var a = new Actor { id = ++spawned, role = role, boss = boss, position = new Vector2(x, y), face = -1,
                 health = role == EnemyRole.Captain ? 210 + zone.index * 20 : p.health, maxGuard = p.guard, size = p.size, home = x, intentTime = .3f + enemies.Count * .11f };
             // Karanlık Kale'de yarı-boss daha güçlü (spec §5): can x1.3, denge x1.2; profil aynı kalır
             if (!boss && p.halfBoss && zone.index == 3) { a.health *= 1.3f; a.maxGuard *= 1.2f; }
@@ -74,38 +116,53 @@ namespace KaramaniReborn
 
         public void Simulate(float dt, InputFrame input, bool enemyAI = true)
         {
+            if (transition > 0) { TickTransition(dt); return; }   // oda geçişi: kararma sürerken her şey durur
             clock += dt; notificationTime -= dt; attackDirector -= dt; LightField.Clock = clock;
-            UpdateGuard();
+            input = AlmosPresentation.Filter(player, input);
             TickTimers(player, dt);
             TickPlayer(dt, input);
+            AlmosPresentation.Clearance(player, zone);
             player.view.Render(player, dt, clock);
             ResolveBlade(player);
             foreach (var a in enemies)
             {
                 TickTimers(a, dt);
                 if (enemyAI) TickEnemy(a, dt); else a.velocity.x = 0;
+                if (!a.Dead) a.position.x = Mathf.Clamp(a.position.x, a.encounterMin, a.encounterMax);
                 a.view.Render(a, dt, clock);
                 if (enemyAI) PerformAttack(a);
             }
             // Çağrılan düşmanlar döngü bittikten sonra doğar (liste dolaşılırken değiştirilmez)
-            foreach (var (at, role) in spawnQueue) Spawn(at.x, at.y, role).intentTime = .4f;
+            foreach (var (at, role, speedMul) in spawnQueue)
+            {
+                var born = Spawn(at.x, at.y, role); born.intentTime = .4f; born.speedMul = speedMul;
+                if (role == EnemyRole.RuhKurdu) { born.lifeTime = WolfLife; effects.GlowBurst(at + Vector2.up * .6f, new Color(.55f, .7f, 1f, .7f)); }
+            }
             spawnQueue.Clear();
+            // Mağaraya giren yemler bölümden çıkar
+            for (int i = enemies.Count - 1; i >= 0; i--) if (enemies[i].despawn) { enemies[i].view.Destroy(); enemies.RemoveAt(i); }
             TickProjectiles(dt);
-            if (player.position.y < -6 && !player.Dead) Damage(player, 200, 0, false, true);
-            foreach (var a in enemies) if (a.position.y < -6 && !a.Dead) Damage(a, 1000, 0, false, true);
-            cleared = enemies.Find(a => a.boss)?.Dead ?? true;
-            if (input.interact && !player.Dead)
+            if (room != null) { TickRoom(dt); cleared = RegionCleared(room.region); TickFinale(dt); }
+            else
+            {
+                if (chapter == null && player.position.y < -6 && !player.Dead) Damage(player, 200, 0, false, true);
+                foreach (var a in enemies) if (a.position.y < -6 && !a.Dead) Damage(a, 1000, 0, false, true);
+                if (WaveZone) TickWaves(dt);
+                cleared = WaveZone ? WavesDone : enemies.Find(a => a.boss)?.Dead ?? true;
+            }
+            if (input.interact && !player.Dead && room != null) RestInRoom();
+            else if (input.interact && !player.Dead)
             {
                 for (int i = 0; i < shrines.Length; i++) if (Mathf.Abs(player.position.x - shrines[i]) < 1.4f)
                 {
-                    checkpoint = shrines[i]; player.health = player.maxHealth; player.stamina = 100; player.potions = 3;
+                    checkpoint = shrines[i]; player.health = player.maxHealth; player.stamina = 100; player.potions = 3; player.poisonTicks = 0;
                     if (shrineVisits.Add(i)) effects.GlowBurst(player.position + Vector2.up, zone.accent);
                     checkpointSaved?.Invoke(); Notify("YOL TAŞI · Nefes ve hatıra yenilendi."); sound?.Invoke("shrine");
                 }
                 if (cleared && player.position.x > zone.length - 3) transitionRequested = true;
             }
             dustClock -= dt; ghostClock -= dt;
-            if (player.grounded && Mathf.Abs(player.velocity.x) > 1 && dustClock <= 0)
+            if (!player.IsAlmos && player.grounded && Mathf.Abs(player.velocity.x) > 1 && dustClock <= 0)
             { dustClock = player.skid > 0 ? .05f : .17f; effects.Dust(player.position + Vector2.right * player.face * .3f, player.face, zone.snow); }
             if (player.view.Steps != heardSteps) { heardSteps = player.view.Steps; sound?.Invoke("step"); }
             if (player.state == ActionState.Spirit && ghostClock <= 0)
@@ -114,9 +171,12 @@ namespace KaramaniReborn
 
         void TickTimers(Actor a, float dt)
         {
+            a.visualSeconds = Mathf.Max(0, a.visualSeconds - dt);
             a.stateTime += dt; a.grabCooldown -= dt; a.airFlip -= dt; a.riposte -= dt; a.cooldown -= dt; a.invincible -= dt; a.parryWindow -= dt; a.hitFlash -= dt; a.dropTimer -= dt; a.skillCooldown -= dt; a.shotCooldown -= dt; a.staminaDelay -= dt; a.pushTime -= dt;
             if (!a.Locked && a.staminaDelay <= 0) a.stamina = Mathf.MoveTowards(a.stamina, 100, dt * (a.state == ActionState.Block ? 6 : 24));
             if (!a.Attacking) a.guard = Mathf.MoveTowards(a.guard, a.maxGuard, dt * 7);
+            if (a.hitStreakTime > 0 && (a.hitStreakTime -= dt) <= 0) a.hitStreak = 0;
+            TickPoison(a, dt);
         }
 
         void TickPlayer(float dt, InputFrame input)
@@ -125,6 +185,7 @@ namespace KaramaniReborn
             if (a.Dead) { SettleCorpse(a, dt); return; }
             if (a.state == ActionState.Hang) { Hang(a, input); return; }
             if (a.state == ActionState.Climb) { Climb(a); return; }
+            if (a.state == ActionState.Rope) { OnRope(a, input, dt); return; }
             a.skid = Mathf.Max(0, a.skid - dt);
             a.jumpBuffer = Mathf.Max(0, a.jumpBuffer - dt); if (input.jump) a.jumpBuffer = .13f;
             a.coyote = a.grounded ? .10f : Mathf.Max(0, a.coyote - dt);
@@ -139,6 +200,8 @@ namespace KaramaniReborn
                 int combo = a.combo % 3 + 1; a.bufferedLight = false; a.Enter(ActionState.Idle);
                 if (chain) BeginAttack(a, false, combo);
             }
+            // Odada: yukarıya basınca yakındaki ipe tutunur
+            if (!a.Locked && input.up && TryGrabRope(a)) return;
             if (!a.Locked)
             {
                 // Tam hızda bırakınca ya da ters yöne basınca karakter önce kayarak durur, sonra döner
@@ -165,14 +228,14 @@ namespace KaramaniReborn
                 { a.Enter(ActionState.Spirit, .54f); a.stamina -= 28; a.skillCooldown = 8; a.invincible = .42f; effects.Wolf(a.position, a.face); sound?.Invoke("spirit"); }
                 else if (input.shoot && a.ammo > 0 && a.shotCooldown <= 0)
                 { a.Enter(ActionState.Shoot, .55f); a.ammo--; a.shotCooldown = 1.1f; }
-                else if (input.light && a.riposte > 0 && RiposteTarget(a) != null)
+                else if (!a.IsAlmos && input.light && a.riposte > 0 && RiposteTarget(a) != null)
                 { BeginAttack(a, true, 1); a.riposting = true; a.stamina += 28; a.riposte = 0; }
-                else if (!a.grounded && input.down && input.light && a.stamina >= 10) { BeginAttack(a, false, 4); a.velocity.y = Mathf.Min(a.velocity.y, 1.5f); }
+                else if (!a.IsAlmos && !a.grounded && input.down && input.light && a.stamina >= 10) { BeginAttack(a, false, 4); a.velocity.y = Mathf.Min(a.velocity.y, 1.5f); }
                 else if (a.state != ActionState.Block && input.heavy && a.stamina >= 28) BeginAttack(a, true, 1);
                 else if (a.state != ActionState.Block && input.light && a.stamina >= 10) BeginAttack(a, false, 1);
                 if (!a.Locked && a.state != ActionState.Block && a.jumpBuffer > 0 && a.coyote > 0)
                 {
-                    if (input.down && a.position.y > zone.floor + .2f) { a.dropTimer = .24f; a.position.y -= .08f; a.velocity.y = -1; }
+                    if (input.down && CanDrop(a)) { a.dropTimer = .24f; a.position.y -= .08f; a.velocity.y = -1; }
                     else { a.velocity.y = 8.7f; sound?.Invoke("jump"); }
                     a.grounded = false; a.jumpBuffer = a.coyote = 0; a.skid = 0; a.view.ResetContacts();
                 }
@@ -204,7 +267,7 @@ namespace KaramaniReborn
             {
                 a.view.ResetContacts(); effects.Dust(a.position, a.face, zone.snow);
                 // Yüksekten düşüş: sert iniş
-                if (fallSpeed < -10.5f) { effects.Dust(a.position, -a.face, zone.snow); effects.cameraShake = Mathf.Max(effects.cameraShake, .07f); sound?.Invoke("land"); }
+                if (fallSpeed < -10.5f) { if (a.IsAlmos) AlmosPresentation.Gesture(a, "hard_land", .25f); effects.Dust(a.position, -a.face, zone.snow); effects.cameraShake = Mathf.Max(effects.cameraShake, .07f); sound?.Invoke("land"); }
                 else sound?.Invoke("step");
                 if (a.state == ActionState.Light && a.combo == 4)
                 {
@@ -261,10 +324,20 @@ namespace KaramaniReborn
         bool SurfaceContinues(float x, float y)
         { foreach (var s in zone.surfaces) if (x >= s.left && x <= s.right && Mathf.Abs(s.y - y) < .1f) return true; return false; }
 
+        // Tutunulan kenarın yüzeyi hâlâ etkin mi (ufalanıp düşmediyse)
+        bool LedgeHeld(Actor a)
+        {
+            foreach (var s in zone.surfaces)
+                if (Mathf.Abs(s.y - a.ledge.y) < .1f && (Mathf.Abs(s.left - a.ledge.x) < .15f || Mathf.Abs(s.right - a.ledge.x) < .15f)) return true;
+            return false;
+        }
+
         // Asılıyken: yukarı ya da zıplama tırmanır; aşağı ya da kenardan uzağa basmak bırakır
         void Hang(Actor a, InputFrame input)
         {
             a.velocity = Vector2.zero;
+            // Tutunulan ufalanan kaya düştüyse (artık etkin yüzey değil) bırakır: düşüşe geçer
+            if (room != null && !LedgeHeld(a)) { a.Enter(ActionState.Fall); a.grabCooldown = .35f; a.velocity.y = -1; return; }
             if (a.stateTime < .12f) return;
             if (input.down || (Mathf.Abs(input.move) > .01f && Mathf.Sign(input.move) != a.face))
             { a.Enter(ActionState.Fall); a.grabCooldown = .35f; a.velocity.y = -1; return; }
@@ -281,21 +354,6 @@ namespace KaramaniReborn
             a.velocity = Vector2.zero;
             if (a.stateTime >= a.duration)
             { a.position = top; a.grounded = true; a.Enter(ActionState.Idle); a.view.ResetContacts(); sound?.Invoke("step"); }
-        }
-
-        // Kılıç duruşu: rakip yakında ve önündeyse
-        void UpdateGuard()
-        {
-            Actor nearest = null; float best = 3.4f;
-            foreach (var e in enemies)
-            {
-                if (e.Dead || Mathf.Abs(e.position.y - player.position.y) > 1) continue;
-                float d = Mathf.Abs(e.position.x - player.position.x); if (d < best) { best = d; nearest = e; }
-            }
-            player.enGarde = nearest != null && player.grounded && (nearest.position.x - player.position.x) * player.face > 0;
-            foreach (var e in enemies)
-                e.enGarde = !e.Dead && !player.Dead && !EnemyProfile.For(e.role).ranged && e.grounded && Mathf.Abs(player.position.x - e.position.x) < 3.4f
-                    && Mathf.Abs(player.position.y - e.position.y) < 1 && (player.position.x - e.position.x) * e.face > 0;
         }
 
         void SettleCorpse(Actor a, float dt)
@@ -331,7 +389,7 @@ namespace KaramaniReborn
 
         void TryBlade(Actor source, Actor target)
         {
-            if (!source.Attacking || target.Dead || source.hitTargets.Contains(target.id)) return;
+            if (!source.Attacking || target.Dead || target.perched || source.hitTargets.Contains(target.id)) return;   // pusudaki gizli düşman hedef alınamaz
             Vector2 p = target.position;
             float w = BodyWidth(target);   // gövde genişliği: iri boss'ta boydan fazla (bulk)
             var box = new Rect(p.x - .24f * w, p.y + .20f, .48f * w, 1.91f * target.size);
@@ -365,7 +423,8 @@ namespace KaramaniReborn
 
         public void Damage(Actor target, float damage, int direction, bool heavy, bool unblockable, Actor source = null, float stop = -1, bool red = false)
         {
-            if (target.Dead || target.invincible > 0 && !unblockable) return;
+            if (target.player && source != null && !source.CanEngage(target.position.x)) return;
+            if (target.Dead || target.perched || target.invincible > 0 && !unblockable) return;   // pusudaki gizli düşman hedef alınamaz
             // Kalkanlı: önden gelen hafif vuruşu kalkan karşılar; ağır vuruş geçer, arkadan vuruş dengeyi iki kat düşürür
             var profile = target.player ? null : EnemyProfile.For(target.role);
             if (profile != null && target.phase > 1) damage *= profile.phase2Taken;   // çılgınlık: daha çok hasar alır
@@ -391,20 +450,30 @@ namespace KaramaniReborn
                     target.Enter(ActionState.Parry, .15f); target.stamina = Mathf.Min(100, target.stamina + 12); effects.Impact(target.position + Vector2.up * 1.45f, -direction, true, true, float.NaN, .12f); Notify("SAVUŞTURMA"); sound?.Invoke("parry");
                     effects.slowMotion = .4f; effects.Glint(target.view.BladeTip, true);
                     // Savuşturulan sendeler: denge dolar, geri itilmez (infaz menzilinde kalır), oyuncuya infaz açılır
-                    if (source != null) Stagger(source, target, EnemyProfile.For(source.role).parryStagger);
+                    if (source != null)
+                    {
+                        source.wasParried = true;
+                        if (source.attack?.kind == AttackKind.Charge) source.velocity.x = 0;   // savuşturulan atılış (X atılışı) yerinde sürçer, kaymaz
+                        float stun = ParriedStagger(source);
+                        if (stun > 0) Stagger(source, target, stun);
+                    }
                     return;
                 }
                 float guardDamage = heavy ? 65 : damage * 1.3f;
+                // Bazı ağır saldırıların kendi bedeli vardır (Kaba'nın satırı: 35)
+                if (source?.attack != null && source.attack.blockDrain > 0 && source.attack.kind is AttackKind.Melee or AttackKind.Slam) guardDamage = source.attack.blockDrain;
                 target.stamina -= guardDamage;
                 effects.Impact(target.position + Vector2.up * 1.35f, direction, true, heavy, float.NaN, heavy ? .07f : .045f); sound?.Invoke("block");
-                if (target.stamina > 0) return;
+                if (target.stamina > 0)
+                { if (target.IsAlmos) AlmosPresentation.Gesture(target, "guard_hit", .18f); return; }
                 Notify("SAVUNMA KIRILDI"); damage *= .6f;
             }
             target.health = Mathf.Max(0, target.health - damage); target.hitFlash = .14f;
+            if (!target.player) { target.hitStreak++; target.hitStreakTime = SpinStreakWindow; }   // yalnız yakın aralıklı vuruşlar ardışıktır
             damageEvents.Add(new DamageEvent { position = target.position + Vector2.up * (2.55f * target.size), amount = Mathf.Max(1, Mathf.RoundToInt(damage)), toPlayer = target.player, strong = heavy || damage >= 40 }); target.invincible = target.player ? .40f : .14f;
             // Duruş: kendi saldırısını yürüten ağır düşman vurulunca durmaz (can ve denge yine düşer); denge kırılır ya da ölürse durur
             bool unstoppable = profile != null && profile.phase2Unstoppable && target.phase > 1;
-            bool poised = profile != null && (unstoppable || profile.poise && target.attack != null && (target.state is ActionState.Light or ActionState.Shoot));
+            bool poised = profile != null && (unstoppable || profile.poise && !(profile.phase2NoPoise && target.phase > 1) && (profile.poiseAlways || target.attack != null && (target.state is ActionState.Light or ActionState.Shoot)));
             // Sendeleme kısalmaz: daha uzun sürecek bir sendelemenin içindeki sıradan vuruş onu (ve geri itmesini) değiştirmez
             float hurt = heavy ? .6f : .28f;
             bool longer = target.state == ActionState.Hurt && target.duration - target.stateTime > hurt;
@@ -418,29 +487,75 @@ namespace KaramaniReborn
                 target.guard -= damage * (profile.shielded ? (heavy || !front ? 2 : 1) : heavy ? 1.5f : 1);
                 if (target.guard <= 0) { if (unstoppable) target.guard = target.maxGuard; else Stagger(target, source); }
             }
+            // Sıradan goblinler oyuncunun ağır vuruşuyla yere serilir (1.5 sn); kılıcın değdiği hepsi
+            if (heavy && source != null && source.player && profile != null && profile.heavyKnockdown > 0 && !target.Dead && !executed) Stagger(target, source, profile.heavyKnockdown);
             bool held = poised && !target.Dead && target.state != ActionState.Hurt;   // saldırısı sürüyor: havaya kalkmaz
             effects.Impact(target.position + Vector2.up * 1.25f, direction, false, heavy, target.position.y, stop);
             effects.lastStruck = target; sound?.Invoke(heavy ? "heavyhit" : "hit");
             // Ölüm: geriye ve yukarı savrulur. Ağır darbe yaşayan sıradan düşmanı kısa süre havaya kaldırır.
             if (target.Dead && direction != 0) Launch(target, direction * (heavy ? 5.4f : 3.6f), heavy ? 5.6f : 4.2f);
             else if (heavy && !target.player && !target.boss && !held && direction != 0) Launch(target, direction * 1.2f, 3.4f);
-            if (target.Dead && !target.player)
-            { kills++; player.stamina = Mathf.Min(100, player.stamina + 14); if (target.boss) { Notify(zone.bossName + " yenildi. İç kapı açıldı."); player.ammo += 4; } }
+            if (target.Dead && !target.player) Died(target);
             if (target.Dead) Extinguish(target);
         }
 
-        // Ölenin yaktığı ateşler onunla söner (boss ölünce arena ve çıkış serbest kalır)
+        // Düşmanın ölümü (kılıç, kurşun ya da yanık): sayaç ve ödül, boss zaferi, ölenin ateşi sönerken goblin ateşi yanmaya devam eder;
+        // pusucunun tüneği tükenir, Çömlekçi'nin çömlekleri kırılıp yerini tutuşturur, lider (Kaba, Kırçıl) düşünce sürü yeniden toplanır
+        void Died(Actor target)
+        {
+            kills++; player.stamina = Mathf.Min(100, player.stamina + 14);
+            if (target.boss && room == null) { Notify(zone.bossName + " yenildi. İç kapı açıldı."); player.ammo += 4; }
+            else if (target.boss) { Notify(EnemyProfile.For(target.role).title + " yenildi. Geçitler açıldı."); player.ammo += 4; }
+            Finale(target);
+            // Odada: ölüm kayda geçer, bir daha doğmaz; bekçi düşünce mühür ve bölge kapısı yeniden hesaplanır
+            if (target.spawnId != null && progress != null && progress.killed.Add(target.spawnId))
+            { if (target.boss) RefreshRoom(); progressChanged?.Invoke(); }
+            Extinguish(target);
+            if (target.perch >= 0) spentPerches.Add(target.perch);
+            if (target.role == EnemyRole.Comlekci && target.position.y > (room != null ? room.bounds.yMin - .5f : -5))   // uçuruma düşen tutuşturmaz
+            {
+                // Çömlekler kırılır: bulunduğu yer 2.4 genişlikte 3 sn tutuşur (saniyede 6, goblinleri de yakar)
+                var at = new Vector2(target.position.x, GroundBelow(target.position));
+                SpawnFire(at, 2.4f, 3, 3, target); effects.GlowBurst(at + Vector2.up * .4f, new Color(1, .5f, .15f));
+            }
+            if (target.role is EnemyRole.Kaba or EnemyRole.Kircil) Regroup(target);
+        }
+
+        // Ölenin yaktığı ateşler onunla söner (boss ölünce arena ve çıkış serbest kalır); Çömlekçi'nin yağı ise ölse de yanar
         void Extinguish(Actor source)
-        { foreach (var s in projectiles) if (s.kind == ShotKind.Fire && s.source == source) s.life = 0; }
+        { foreach (var s in projectiles) if (s.kind == ShotKind.Fire && s.source == source && !s.goblinFire) s.life = 0; }
 
         // Ateş yakar ama sendeletmez: can, parlama ve hasar sayısı; Hurt yok, geri itme yok, duraksama yok.
         // Dokunulmazlık (kaçış) korur; can biterse ölür
-        void Burn(Actor target, float damage)
+        void Burn(Actor target, float damage, bool poison = false)
         {
-            if (target.Dead || target.invincible > 0) return;
+            // Zehir kandadır: kaçışın dokunulmazlığı vuruşu atlatmaz; ateşi atlatır
+            if (target.Dead || target.perched || target.invincible > 0 && !poison) return;
             target.health = Mathf.Max(0, target.health - damage); target.hitFlash = .14f;
-            damageEvents.Add(new DamageEvent { position = target.position + Vector2.up * (2.55f * target.size), amount = Mathf.Max(1, Mathf.RoundToInt(damage)), toPlayer = target.player });
-            if (target.health <= 0) { target.knockback = 0; target.Enter(ActionState.Dead, .6f); }
+            damageEvents.Add(new DamageEvent { position = target.position + Vector2.up * (2.55f * target.size), amount = Mathf.Max(1, Mathf.RoundToInt(damage)), toPlayer = target.player, poison = poison });
+            if (target.health <= 0)
+            {
+                target.knockback = 0; target.Enter(ActionState.Dead, .6f);
+                if (!target.player) Died(target);   // yanıkla ölen düşman da sayılır (goblin ateşi)
+            }
+        }
+
+        // Zehir: seconds vuruş (saniyede bir), her biri damage; yenilenir (üst üste binmez). Sendeletmez, Hurt'e sokmaz
+        void Poison(Actor target, float damage, float seconds)
+        {
+            if (target.Dead) return;
+            if (target.poisonTicks <= 0) target.poisonTimer = 1;   // yeni zehirde ilk vuruş 1 sn sonra; sürerken ritim bozulmaz
+            target.poisonDamage = damage; target.poisonTicks = Mathf.CeilToInt(seconds);
+        }
+
+        void TickPoison(Actor a, float dt)
+        {
+            if (a.poisonTicks <= 0) return;
+            if (a.Dead) { a.poisonTicks = 0; return; }
+            a.poisonTimer -= dt;
+            if (a.poisonTimer > 0) return;
+            a.poisonTimer += 1; a.poisonTicks--;
+            Burn(a, a.poisonDamage, true);
         }
 
         // Uzun sendeleme: denge dolar, geri itme yok; oyuncu sendeletmişse infaz fırsatı açılır
@@ -471,9 +586,41 @@ namespace KaramaniReborn
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 var p = projectiles[i];
+                if (p.source != null && !p.friendly && (!p.source.CanEngage(p.position.x) || !p.source.CanEngage(player.position.x)))
+                { RemoveShot(i); continue; }
                 if (p.life <= 0) { if (p.kind == ShotKind.Grenade) Explode(p); RemoveShot(i); continue; }
                 p.renderer.enabled = p.delay <= 0;
-                if (p.delay > 0) { p.delay -= dt; continue; }
+                if (p.delay > 0)
+                {
+                    p.delay -= dt;
+                    // İkinci lanet: bekleyen çağrı süresi dolunca o anki oyuncu yerine işaret koyar (şaman yaşıyorsa)
+                    if (p.delay <= 0 && p.kind == ShotKind.CurseCall) { if (p.source != null && !p.source.Dead) CastCurse(p.source, p.attack); p.life = 0; }
+                    // Gök ateşi: sırası gelen top o anki oyuncu yerine nişan alır (Kara Diş yaşıyorsa)
+                    if (p.delay <= 0 && p.kind == ShotKind.FireCall) { if (p.source != null && !p.source.Dead) CallFireball(p.source, p.attack); p.life = 0; }
+                    continue;
+                }
+                if (p.kind == ShotKind.Fireball)
+                {
+                    // Düşen ateş topu: halkanın süresi dolunca yere çarpar; yalnız çarpışta vurur (havadayken değil)
+                    p.position += p.velocity * dt; p.life -= dt;
+                    p.renderer.transform.position = p.position;
+                    if (p.life <= 0) { FireballLands(p); RemoveShot(i); }
+                    continue;
+                }
+                if (p.kind == ShotKind.Thorn)
+                {
+                    // Diken halkası: yükseldiği ilk anda yarıçapı içindeki ve yerde (ayakları .9'dan alçak) oyuncuya kırmızı hasar
+                    p.life -= dt;
+                    if (!p.struck)
+                    {
+                        p.struck = true; effects.cameraShake = Mathf.Max(effects.cameraShake, .06f);
+                        float reach = p.attack != null ? p.attack.radius : 1.5f;
+                        if (!player.Dead && Mathf.Abs(player.position.x - p.position.x) <= reach && player.position.y - p.position.y < .9f && player.position.y - p.position.y > -1.5f)
+                            Damage(player, p.damage, (int)Mathf.Sign(player.position.x - p.position.x), false, false, p.source, -1, true);
+                    }
+                    p.renderer.transform.position = p.position + Vector2.up * .5f;
+                    continue;
+                }
                 // Lanet küresi oyuncuyu yavaşça izler
                 if (p.kind == ShotKind.Orb) p.velocity = Vector2.MoveTowards(p.velocity, (player.position + Vector2.up * 1.2f - p.position).normalized * 2.2f, dt * 6);
                 if (p.kind == ShotKind.Grenade) p.velocity.y -= 20 * dt;   // humbara kavisle düşer
@@ -483,6 +630,19 @@ namespace KaramaniReborn
                     p.tick -= dt;
                     bool inside = Mathf.Abs(player.position.x - p.position.x) < p.width * .5f + .2f && player.position.y - p.position.y < .6f && player.position.y >= p.position.y - .1f;
                     if (inside && p.tick <= 0 && !player.Dead) { Burn(player, p.damage); p.tick = .5f; }
+                    // Çömlekçi'nin ateşi goblinleri de yakar (Burn: sendeletmez; boss ve kapı bekçisi yanmaz); 1. kısım boss ateşi yakmaz.
+                    // Oyuncununkinden ayrı ritim: içeride biri varsa .5 sn'de bir
+                    if (p.goblinFire && (p.enemyTick -= dt) <= 0)
+                    {
+                        bool burned = false;
+                        foreach (var e in enemies)
+                        {
+                            if (e.Dead || e.boss || e.perched || e == p.source) continue;   // atan kendi alevinde yanmaz
+                            if (Mathf.Abs(e.position.x - p.position.x) < p.width * .5f + .2f && e.position.y - p.position.y < .6f && e.position.y >= p.position.y - .1f)
+                            { Burn(e, p.damage); burned = true; }
+                        }
+                        if (burned) p.enemyTick = .5f;
+                    }
                     if (p.life <= 0) RemoveShot(i);
                     continue;
                 }
@@ -491,12 +651,18 @@ namespace KaramaniReborn
                     foreach (var a in enemies)
                     {
                         float bulk = EnemyProfile.For(a.role).bulk, half = .3f * (bulk > 0 ? bulk : 1);   // iri boss'ta daha geniş
-                        if (!a.Dead && SegmentHits(old, p.position, new Rect(a.position.x - half, a.position.y + .2f, 2 * half, 2.1f)))
+                        if (!a.Dead && !a.perched && SegmentHits(old, p.position, new Rect(a.position.x - half, a.position.y + .2f, 2 * half, 2.1f)))
                         { Damage(a, p.damage, p.velocity.x > 0 ? 1 : -1, true, false, p.source, .08f); p.life = 0; break; }
                     }
                 }
                 else if (p.kind is not (ShotKind.VolleyMark or ShotKind.Grenade) && !player.Dead && HitsPlayer(p, old))
-                { Damage(player, p.damage, p.velocity.x >= 0 ? 1 : -1, false, false, p.source, -1, p.red); p.life = 0; }
+                {
+                    float before = player.health;
+                    Damage(player, p.damage, p.velocity.x >= 0 ? 1 : -1, false, false, p.source, -1, p.red);
+                    // Zehir yalnız gerçek isabette (can düştüyse): blok, savuşturma ya da dokunulmazlık zehirlemez
+                    if (p.attack != null && p.attack.poisonSeconds > 0 && player.health < before && !player.Dead) Poison(player, p.attack.poisonDamage, p.attack.poisonSeconds);
+                    p.life = 0;
+                }
                 p.renderer.transform.position = p.kind == ShotKind.Wave ? p.position + Vector2.up * .45f : p.position;
                 if (p.life <= 0) { if (p.kind == ShotKind.Grenade) Explode(p); RemoveShot(i); }
             }
@@ -507,7 +673,8 @@ namespace KaramaniReborn
         {
             var sr = ArtLibrary.Draw("Fire", ArtLibrary.Glow, actorsRoot, ground + Vector2.up * .35f, 172, new Color(1, .45f, .1f, .75f));
             sr.transform.localScale = new Vector3(width, .8f, 1); sr.enabled = delay <= 0;
-            var fire = new Projectile { kind = ShotKind.Fire, position = ground, life = life, delay = delay, damage = damage, red = true, width = width, renderer = sr, source = source };
+            var fire = new Projectile { kind = ShotKind.Fire, position = ground, life = life, delay = delay, damage = damage, red = true, width = width, renderer = sr, source = source,
+                goblinFire = source != null && !source.player && source.role == EnemyRole.Comlekci };
             projectiles.Add(fire); return fire;
         }
 
@@ -520,8 +687,8 @@ namespace KaramaniReborn
             var k = p.attack; effects.GlowBurst(p.target + Vector2.up * .4f, new Color(1, .5f, .15f));
             if (!player.Dead && Mathf.Abs(player.position.x - p.target.x) < 1.2f && Mathf.Abs(player.position.y - p.target.y) < 1.5f)
                 Damage(player, p.damage, (int)Mathf.Sign(player.position.x - p.target.x), false, false, p.source, -1, true);
-            // Atan ölmüşse ateş tutuşmaz (ateşi onunla söner)
-            if (k != null && k.patchLife > 0 && (p.source == null || !p.source.Dead)) SpawnFire(p.target, k.patchWidth, k.patchLife, k.patchDamage, p.source);
+            // Atan ölmüşse ateş tutuşmaz (ateşi onunla söner); havadaki Çömlekçi çömleği ise atan ölse de yanar
+            if (k != null && k.patchLife > 0 && (p.source == null || !p.source.Dead || p.source.role == EnemyRole.Comlekci)) SpawnFire(p.target, k.patchWidth, k.patchLife, k.patchDamage, p.source);
         }
 
         bool HitsPlayer(Projectile p, Vector2 old)
@@ -542,7 +709,13 @@ namespace KaramaniReborn
         public void Notify(string text) { notification = text; notificationTime = 2.2f; }
         public string InteractionHint
         {
-            get { foreach (float x in shrines) if (Mathf.Abs(player.position.x - x) < 1.4f) return "E · Yol taşında dinlen"; return player.position.x > zone.length - 3 ? cleared ? "E · İç kapıdan ilerle" : "Kapı mühürlü · Komutanı yen" : ""; }
+            get
+            {
+                if (chapter != null) return chapter.Hint;
+                if (room != null) return RoomHint();
+                foreach (float x in shrines) if (Mathf.Abs(player.position.x - x) < 1.4f) return "E · Yol taşında dinlen";
+                return player.position.x > zone.length - 3 ? cleared ? "E · İç kapıdan ilerle" : WaveZone ? "Yol kapalı · Dalgaları püskürt" : "Kapı mühürlü · Komutanı yen" : "";
+            }
         }
     }
 }

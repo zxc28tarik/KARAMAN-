@@ -1,0 +1,84 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/20.gif",
+    "frames": 4,
+    "source_sha256": "247009705a406d8c34ae3ce778e4abb1b00703c9073f1f6078d6877914738c7a",
+    "timing_seconds": null
+  },
+  {
+    "clip": "walk",
+    "source": "on-test/onizlemeler/21.gif",
+    "frames": 8,
+    "source_sha256": "e1fc30ac84cc066e2e2f20253b1d0ea163e7e7be20aff4f8d22611f7ae6989fa",
+    "timing_seconds": null
+  },
+  {
+    "clip": "shoot",
+    "source": "duzeltme-02/okcu-yatay-atis.gif",
+    "frames": 5,
+    "source_sha256": "3538a0ce3714cada05b94b48c48ba136baa75e0d91471baafc1da09d368c32b7",
+    "timing_seconds": [
+      0,
+      0.18,
+      0.33,
+      0.45,
+      0.5,
+      0.9
+    ]
+  },
+  {
+    "clip": "volley",
+    "source": "duzeltme-02/okcu-yukari-atis.gif",
+    "frames": 5,
+    "source_sha256": "96ab5bd520850e28d0690717844e1a906de839cec2c66625a526144489a6f81d",
+    "timing_seconds": [
+      0,
+      0.22,
+      0.44,
+      0.6,
+      0.65,
+      1.15
+    ]
+  },
+  {
+    "clip": "dagger",
+    "source": "duzeltme-03/okcu-hancer-durtus.gif",
+    "frames": 5,
+    "source_sha256": "f619857a987a990c74d192e1ac9392bc94131f23efe45f3435de0ba181246c9b",
+    "timing_seconds": [
+      0,
+      0.1,
+      0.25,
+      0.37,
+      0.48,
+      0.72
+    ]
+  },
+  {
+    "clip": "backstep",
+    "source": "on-test/onizlemeler/17.gif",
+    "frames": 3,
+    "source_sha256": "3f1f6d371e9580357d3a9eacc27d231bff300adcbfe256b6acae023180c973ea",
+    "timing_seconds": [
+      0,
+      0.08,
+      0.3,
+      0.4
+    ]
+  },
+  {
+    "clip": "hurt",
+    "source": "on-test/onizlemeler/22.gif",
+    "frames": 3,
+    "source_sha256": "c6f1fe9843ae5c51abdfa2c5b64c5fa4c13118d58f07a05be9be467cff778421",
+    "timing_seconds": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-02/okcu-dusus.gif",
+    "frames": 5,
+    "source_sha256": "57a16c1224649fe20e9b90790c9cf6e5ab7ed712c5e088f7e3e6d7043246dcef",
+    "timing_seconds": null
+  }
+]

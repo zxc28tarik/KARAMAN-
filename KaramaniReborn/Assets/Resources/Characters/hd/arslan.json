@@ -1,0 +1,1400 @@
+{
+  "frameWidth": 307,
+  "frameHeight": 273,
+  "pivotX": 127,
+  "pivotY": 11,
+  "columns": 8,
+  "pixelsPerUnit": 50,
+  "frames": [
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        18,
+        82
+      ],
+      "bladeTip": [
+        45,
+        145
+      ],
+      "grip": [
+        18,
+        82
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "start": 0,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "idle_burn",
+      "start": 4,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "walk",
+      "start": 8,
+      "count": 8,
+      "bounds": [],
+      "stride": 65
+    },
+    {
+      "name": "walk_burn",
+      "start": 16,
+      "count": 8,
+      "bounds": [],
+      "stride": 65
+    },
+    {
+      "name": "sweep",
+      "start": 24,
+      "count": 8,
+      "bounds": [
+        0.0,
+        0.12121212,
+        0.24242424,
+        0.36363636,
+        0.51515152,
+        0.63636364,
+        0.75757576,
+        0.87878788,
+        1.0
+      ],
+      "stride": 0
+    },
+    {
+      "name": "burnsweep",
+      "start": 32,
+      "count": 8,
+      "bounds": [
+        0.0,
+        0.12121212,
+        0.24242424,
+        0.36363636,
+        0.51515152,
+        0.63636364,
+        0.75757576,
+        0.87878788,
+        1.0
+      ],
+      "stride": 0
+    },
+    {
+      "name": "thrust",
+      "start": 40,
+      "count": 6,
+      "bounds": [
+        0.0,
+        0.20454545,
+        0.40909091,
+        0.54545455,
+        0.6969697,
+        0.84848485,
+        1.0
+      ],
+      "stride": 0
+    },
+    {
+      "name": "plant",
+      "start": 46,
+      "count": 6,
+      "bounds": [
+        0.0,
+        0.55172414,
+        0.5862069,
+        0.68965517,
+        0.79310345,
+        0.89655172,
+        1.0
+      ],
+      "stride": 0
+    },
+    {
+      "name": "ignite",
+      "start": 52,
+      "count": 6,
+      "bounds": [
+        0.0,
+        0.24691358,
+        0.49382716,
+        0.74074074,
+        0.77777778,
+        0.88888889,
+        1.0
+      ],
+      "stride": 0
+    },
+    {
+      "name": "hurt",
+      "start": 58,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "hurt_burn",
+      "start": 61,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "dead",
+      "start": 64,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "run",
+      "start": 8,
+      "count": 8,
+      "bounds": [],
+      "stride": 65
+    },
+    {
+      "name": "run_burn",
+      "start": 16,
+      "count": 8,
+      "bounds": [],
+      "stride": 65
+    },
+    {
+      "name": "rise",
+      "start": 8,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "fall",
+      "start": 8,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "apex",
+      "start": 8,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "land",
+      "start": 0,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "block",
+      "start": 0,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "parry",
+      "start": 58,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "roll",
+      "start": 58,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "backdash",
+      "start": 58,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "skid",
+      "start": 0,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "rise_burn",
+      "start": 16,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "fall_burn",
+      "start": 16,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "apex_burn",
+      "start": 16,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "land_burn",
+      "start": 4,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "block_burn",
+      "start": 4,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "parry_burn",
+      "start": 61,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "roll_burn",
+      "start": 61,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "backdash_burn",
+      "start": 61,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "skid_burn",
+      "start": 4,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    }
+  ]
+}

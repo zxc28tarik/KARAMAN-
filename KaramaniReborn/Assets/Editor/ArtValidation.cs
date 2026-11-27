@@ -48,7 +48,7 @@ namespace KaramaniReborn.Editor
             Canvas.ForceUpdateCanvases(); camera.Render();
             var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
             var old = RenderTexture.active; RenderTexture.active = rt; tex.ReadPixels(new Rect(0, 0, width, height), 0, 0); tex.Apply();
-            File.WriteAllBytes(path, tex.EncodeToPNG());
+            ReviewOutput.WriteBytes(path, tex.EncodeToPNG());
             RenderTexture.active = old; camera.targetTexture = oldTarget; camera.rect = oldRect;
             UnityEngine.Object.DestroyImmediate(tex); UnityEngine.Object.DestroyImmediate(rt);
         }

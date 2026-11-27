@@ -13,6 +13,11 @@ namespace KaramaniReborn
         public Vector2 shakeDirection = Vector2.right;
         public Actor lastStruck;
         public int ImpactCount { get; private set; }
+        // Pusucu'nun gözlerinin kaç kez parladığı (uyarı efekti; testler sayar)
+        public int EyeGlows { get; private set; }
+        // Silah parıltıları (saldırı uyarısı; testler sayar): hepsi ve kırmızı olanlar
+        public int Glints { get; private set; }
+        public int RedGlints { get; private set; }
         int decals;
         const int MaxDecals = 140;
         sealed class Particle
@@ -100,6 +105,7 @@ namespace KaramaniReborn
         // Saldırı uyarısı: beyaz savuşturulabilir, kırmızı yalnız kaçışla atlatılır
         public void Glint(Vector2 point, bool strong, bool red = false)
         {
+            Glints++; if (red) RedGlints++;
             float s = strong ? 1.3f : 1;
             Color core = red ? new Color(1, .22f, .16f, .95f) : new Color(1, .93f, .76f, .95f), ray = red ? new Color(1, .35f, .25f, .95f) : new Color(1, .96f, .86f, .95f);
             Spawn(ArtLibrary.Glow, point, new Vector2(.42f, .42f) * s, core, .22f, 181);
@@ -108,6 +114,17 @@ namespace KaramaniReborn
                 var p = Spawn(ArtLibrary.White, point, new Vector2(.62f * s, .012f), ray, .2f, 182);
                 p.renderer.transform.rotation = Quaternion.Euler(0, 0, i * 90 + 15);
             }
+        }
+
+        // Pusucu uyarısı: karanlıkta iki küçük parlak piksel (göz) ve silik bir ışıltı; seconds + .1 sn görünür
+        public void EyeGlow(Vector2 point, int face, float seconds)
+        {
+            EyeGlows++;
+            float pixel = PixelPipeline.PixelSize;
+            var eye = new Color(1f, .84f, .26f, 1f);
+            Spawn(ArtLibrary.Glow, point + new Vector2(face * .06f, 0), new Vector2(.34f, .2f), new Color(eye.r, .55f, .12f, .45f), seconds + .1f, 181);
+            for (int i = 0; i < 2; i++)
+                Spawn(ArtLibrary.White, point + new Vector2(face * (.0f + i * .11f), 0), new Vector2(pixel * 1.6f, pixel * 1.6f), eye, seconds + .1f, 182);
         }
 
         public void Dust(Vector2 point, int face, bool snow = false)
@@ -169,7 +186,5 @@ namespace KaramaniReborn
                 float opacity = 1 - p.age / p.lifetime; p.renderer.color = new Color(p.color.r, p.color.g, p.color.b, p.color.a * opacity);
             }
         }
-
-        public void Clear() { foreach (var p in active) { p.renderer.gameObject.SetActive(false); pool.Push(p); } active.Clear(); decals = 0; }
     }
 }

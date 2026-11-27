@@ -1,0 +1,79 @@
+[
+  {
+    "clip": "idle",
+    "source": "on-test/onizlemeler/78.gif",
+    "frames": 4,
+    "source_sha256": "735ffdf5c7b157d347559dc55580e91c701fb04dd0aabde0006ea8bbdb7a37f7",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "walk",
+    "source": "duzeltme-01/kurtbas-yuruyus-kaynak.png",
+    "frames": 8,
+    "source_sha256": "875b6aa08801488b8db53f92a5603a4799d4bba3d43adb6dc2d9e148bebe69c2",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "run",
+    "source": "duzeltme-01/kurtbas-kosu-kaynak.png",
+    "frames": 8,
+    "source_sha256": "4f1086845e98713b303a35dda5441de976dcb1be6a754b6d7b61a6f186823dc9",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "storm",
+    "source": "duzeltme-04/kurtbas-cift-balta-kombo.gif",
+    "frames": 10,
+    "source_sha256": "4bf8134ae0c09d235a456f3b5978f191717f80ce39505b7c178e601a2fbaab73",
+    "contact_frame": null,
+    "contact_frames": [
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "clip": "leapover",
+    "source": "duzeltme-04/kurtbas-ileri-sicrama.gif",
+    "frames": 6,
+    "source_sha256": "efb132acc1bfa42a1f6d74160d4d780cb287c519f6e6f240fab029d45a2a64c7",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "leapslam",
+    "source": "duzeltme-04/kurtbas-yere-inis.gif",
+    "frames": 7,
+    "source_sha256": "5ff64c39b4da94d1773ea16592df3db86ca74eb088c8b1c444f3d8916451d734",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "howl",
+    "source": "duzeltme-04/kurtbas-uluma.gif",
+    "frames": 5,
+    "source_sha256": "2e1e362fad8e847924d8c50418c5056a11368147c30abba80d33c8e0d10c1905",
+    "contact_frame": 3,
+    "contact_frames": null
+  },
+  {
+    "clip": "hurt",
+    "source": "on-test/onizlemeler/84.gif",
+    "frames": 3,
+    "source_sha256": "16ec22bcac46aeefe3810f1f6c2abb5b5b4b475787916d40b91bc82e988f31fa",
+    "contact_frame": null,
+    "contact_frames": null
+  },
+  {
+    "clip": "dead",
+    "source": "duzeltme-04/kurtbas-diz-cokus.gif",
+    "frames": 6,
+    "source_sha256": "170302be438ccdfbe974d0a54b5c968ea1370480070f5a737e2ffc754548da7d",
+    "contact_frame": null,
+    "contact_frames": null
+  }
+]

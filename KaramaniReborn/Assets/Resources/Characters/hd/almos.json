@@ -1,0 +1,2377 @@
+{
+  "frameWidth": 158,
+  "frameHeight": 148,
+  "pivotX": 83,
+  "pivotY": 5,
+  "columns": 12,
+  "pixelsPerUnit": 50,
+  "frames": [
+    {
+      "bladeRoot": [
+        0,
+        66.724
+      ],
+      "bladeTip": [
+        16.457,
+        56.164
+      ],
+      "grip": [
+        -4.543,
+        128.164
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.724
+      ],
+      "bladeTip": [
+        16.203,
+        56.664
+      ],
+      "grip": [
+        -6.797,
+        128.164
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        16.457,
+        48.0
+      ],
+      "grip": [
+        -8.543,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.724
+      ],
+      "bladeTip": [
+        14.921,
+        43.164
+      ],
+      "grip": [
+        -6.579,
+        128.164
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.724
+      ],
+      "bladeTip": [
+        15.084,
+        48.664
+      ],
+      "grip": [
+        -5.916,
+        128.164
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.933
+      ],
+      "bladeTip": [
+        15.562,
+        47.373
+      ],
+      "grip": [
+        -6.438,
+        128.373
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.603
+      ],
+      "bladeTip": [
+        28.03,
+        72.083
+      ],
+      "grip": [
+        8.03,
+        126.083
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.828
+      ],
+      "bladeTip": [
+        55.915,
+        44.308
+      ],
+      "grip": [
+        -19.235,
+        126.308
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        32.946,
+        34.0
+      ],
+      "grip": [
+        0.246,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.102,
+        34.0
+      ],
+      "grip": [
+        -1.898,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.297,
+        35.0
+      ],
+      "grip": [
+        -2.803,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.994,
+        32.0
+      ],
+      "grip": [
+        -1.956,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.102,
+        37.0
+      ],
+      "grip": [
+        -0.898,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        62.281
+      ],
+      "bladeTip": [
+        17.804,
+        53.881
+      ],
+      "grip": [
+        7.804,
+        119.881
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        51.652
+      ],
+      "bladeTip": [
+        20.904,
+        67.172
+      ],
+      "grip": [
+        14.904,
+        99.172
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        71.64
+      ],
+      "bladeTip": [
+        16.745,
+        97.56
+      ],
+      "grip": [
+        9.645,
+        133.56
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        48.641
+      ],
+      "bladeTip": [
+        20.359,
+        39.281
+      ],
+      "grip": [
+        14.359,
+        93.281
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        61.733
+      ],
+      "bladeTip": [
+        15.745,
+        85.373
+      ],
+      "grip": [
+        11.145,
+        118.373
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.863
+      ],
+      "bladeTip": [
+        20.046,
+        67.343
+      ],
+      "grip": [
+        6.046,
+        126.343
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.97
+      ],
+      "bladeTip": [
+        23.862,
+        65.41
+      ],
+      "grip": [
+        4.862,
+        128.41
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        16.341,
+        69.0
+      ],
+      "grip": [
+        12.341,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        62.839
+      ],
+      "bladeTip": [
+        19.16,
+        60.439
+      ],
+      "grip": [
+        9.16,
+        120.439
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        34.762
+      ],
+      "bladeTip": [
+        16.49,
+        26.922
+      ],
+      "grip": [
+        7.64,
+        66.922
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        51.502
+      ],
+      "bladeTip": [
+        30.0,
+        54.502
+      ],
+      "grip": [
+        0.558,
+        99.502
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.438
+      ],
+      "bladeTip": [
+        30.0,
+        69.218
+      ],
+      "grip": [
+        11.42,
+        125.918
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        15.49,
+        28.0
+      ],
+      "grip": [
+        -5.36,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        44.573
+      ],
+      "bladeTip": [
+        21.401,
+        33.853
+      ],
+      "grip": [
+        5.401,
+        85.853
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        44.613
+      ],
+      "bladeTip": [
+        14.577,
+        22.913
+      ],
+      "grip": [
+        5.077,
+        85.413
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        62.885
+      ],
+      "bladeTip": [
+        15.747,
+        54.485
+      ],
+      "grip": [
+        4.747,
+        120.485
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        60.52
+      ],
+      "bladeTip": [
+        19.458,
+        51.68
+      ],
+      "grip": [
+        9.458,
+        116.68
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        18.43,
+        37.0
+      ],
+      "grip": [
+        -4.57,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        52.957
+      ],
+      "bladeTip": [
+        28.027,
+        33.957
+      ],
+      "grip": [
+        10.027,
+        100.957
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        43.615
+      ],
+      "bladeTip": [
+        30.253,
+        23.495
+      ],
+      "grip": [
+        14.753,
+        82.495
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        55.919
+      ],
+      "bladeTip": [
+        22.848,
+        38.299
+      ],
+      "grip": [
+        10.348,
+        106.799
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        20.69,
+        54.0
+      ],
+      "grip": [
+        -3.31,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        45.67
+      ],
+      "bladeTip": [
+        28.903,
+        33.95
+      ],
+      "grip": [
+        13.903,
+        86.95
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        49.437
+      ],
+      "bladeTip": [
+        26.38,
+        52.077
+      ],
+      "grip": [
+        16.38,
+        94.077
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        40.027
+      ],
+      "bladeTip": [
+        37.482,
+        54.547
+      ],
+      "grip": [
+        17.482,
+        75.547
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        49.67
+      ],
+      "bladeTip": [
+        28.202,
+        44.79
+      ],
+      "grip": [
+        14.202,
+        94.79
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        58.848
+      ],
+      "bladeTip": [
+        24.765,
+        55.608
+      ],
+      "grip": [
+        8.765,
+        112.608
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        22.699,
+        36.0
+      ],
+      "grip": [
+        -3.751,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.291
+      ],
+      "bladeTip": [
+        24.422,
+        34.211
+      ],
+      "grip": [
+        -0.578,
+        129.211
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.506
+      ],
+      "bladeTip": [
+        26.157,
+        33.946
+      ],
+      "grip": [
+        -1.843,
+        127.946
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.506
+      ],
+      "bladeTip": [
+        27.0,
+        32.946
+      ],
+      "grip": [
+        -2.0,
+        127.946
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.422,
+        39.0
+      ],
+      "grip": [
+        -1.578,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.639
+      ],
+      "bladeTip": [
+        24.086,
+        36.079
+      ],
+      "grip": [
+        2.086,
+        128.079
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        64.412
+      ],
+      "bladeTip": [
+        23.798,
+        40.932
+      ],
+      "grip": [
+        2.798,
+        123.932
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.295
+      ],
+      "bladeTip": [
+        26.17,
+        36.775
+      ],
+      "grip": [
+        2.17,
+        125.775
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        21.238,
+        43.0
+      ],
+      "grip": [
+        -0.262,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.318
+      ],
+      "bladeTip": [
+        21.205,
+        33.238
+      ],
+      "grip": [
+        -4.795,
+        129.238
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        29.823,
+        43.0
+      ],
+      "grip": [
+        0.823,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.846
+      ],
+      "bladeTip": [
+        30.301,
+        32.286
+      ],
+      "grip": [
+        -0.699,
+        128.286
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        28.873,
+        33.5
+      ],
+      "grip": [
+        -0.127,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.318
+      ],
+      "bladeTip": [
+        20.825,
+        36.738
+      ],
+      "grip": [
+        -3.175,
+        129.238
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        17.09,
+        36.0
+      ],
+      "grip": [
+        -16.91,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        63.586
+      ],
+      "bladeTip": [
+        27.86,
+        32.666
+      ],
+      "grip": [
+        0.86,
+        121.666
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.996
+      ],
+      "bladeTip": [
+        20.108,
+        35.436
+      ],
+      "grip": [
+        -3.892,
+        128.436
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.398
+      ],
+      "bladeTip": [
+        25.704,
+        85.818
+      ],
+      "grip": [
+        0.704,
+        129.318
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.607
+      ],
+      "bladeTip": [
+        28.741,
+        34.547
+      ],
+      "grip": [
+        1.241,
+        128.047
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.134
+      ],
+      "bladeTip": [
+        25.798,
+        35.594
+      ],
+      "grip": [
+        7.798,
+        127.094
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.925
+      ],
+      "bladeTip": [
+        26.985,
+        32.365
+      ],
+      "grip": [
+        0.985,
+        128.365
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.762
+      ],
+      "bladeTip": [
+        16.209,
+        86.182
+      ],
+      "grip": [
+        -1.791,
+        128.682
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.925
+      ],
+      "bladeTip": [
+        24.04,
+        92.365
+      ],
+      "grip": [
+        -0.66,
+        128.365
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.127
+      ],
+      "bladeTip": [
+        24.185,
+        41.127
+      ],
+      "grip": [
+        3.685,
+        125.127
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.378
+      ],
+      "bladeTip": [
+        26.987,
+        69.298
+      ],
+      "grip": [
+        -7.263,
+        129.298
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        62.76
+      ],
+      "bladeTip": [
+        25.843,
+        71.36
+      ],
+      "grip": [
+        3.843,
+        120.36
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        61.039
+      ],
+      "bladeTip": [
+        26.141,
+        55.679
+      ],
+      "grip": [
+        9.141,
+        117.679
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        61.519
+      ],
+      "bladeTip": [
+        31.292,
+        56.679
+      ],
+      "grip": [
+        16.292,
+        117.679
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        64.415
+      ],
+      "bladeTip": [
+        25.014,
+        57.935
+      ],
+      "grip": [
+        2.014,
+        123.935
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        18.25,
+        43.0
+      ],
+      "grip": [
+        -3.15,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.61
+      ],
+      "bladeTip": [
+        19.957,
+        40.09
+      ],
+      "grip": [
+        4.357,
+        126.09
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.09
+      ],
+      "bladeTip": [
+        20.947,
+        79.09
+      ],
+      "grip": [
+        1.947,
+        126.09
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.61
+      ],
+      "bladeTip": [
+        29.707,
+        41.09
+      ],
+      "grip": [
+        7.707,
+        126.09
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.934
+      ],
+      "bladeTip": [
+        18.641,
+        66.414
+      ],
+      "grip": [
+        0.741,
+        126.414
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.59
+      ],
+      "bladeTip": [
+        19.03,
+        39.03
+      ],
+      "grip": [
+        -3.47,
+        128.03
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        20.85,
+        40.0
+      ],
+      "grip": [
+        -4.15,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        24.031,
+        71.0
+      ],
+      "grip": [
+        -0.269,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        64.828
+      ],
+      "bladeTip": [
+        29.134,
+        57.828
+      ],
+      "grip": [
+        7.134,
+        124.828
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        61.288
+      ],
+      "bladeTip": [
+        24.358,
+        52.448
+      ],
+      "grip": [
+        7.358,
+        117.448
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        60.646
+      ],
+      "bladeTip": [
+        35.552,
+        54.806
+      ],
+      "grip": [
+        2.552,
+        116.806
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        64.828
+      ],
+      "bladeTip": [
+        23.597,
+        53.328
+      ],
+      "grip": [
+        -4.403,
+        124.828
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.311
+      ],
+      "bladeTip": [
+        25.209,
+        47.791
+      ],
+      "grip": [
+        5.209,
+        125.791
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.194
+      ],
+      "bladeTip": [
+        27.929,
+        44.194
+      ],
+      "grip": [
+        -21.071,
+        125.194
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.158
+      ],
+      "bladeTip": [
+        23.725,
+        43.598
+      ],
+      "grip": [
+        -20.475,
+        127.598
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.037
+      ],
+      "bladeTip": [
+        23.929,
+        59.997
+      ],
+      "grip": [
+        0.429,
+        126.997
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        20.335,
+        43.0
+      ],
+      "grip": [
+        -3.665,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        68.853
+      ],
+      "bladeTip": [
+        31.928,
+        30.773
+      ],
+      "grip": [
+        -39.072,
+        130.773
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        83.589
+      ],
+      "bladeTip": [
+        41.784,
+        55.309
+      ],
+      "grip": [
+        -32.216,
+        138.309
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        62.788
+      ],
+      "bladeTip": [
+        48.34,
+        47.268
+      ],
+      "grip": [
+        -32.66,
+        111.268
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        34.518
+      ],
+      "bladeTip": [
+        50.454,
+        24.278
+      ],
+      "grip": [
+        -24.546,
+        64.278
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        22.84
+      ],
+      "bladeTip": [
+        56.457,
+        15.0
+      ],
+      "grip": [
+        25.907,
+        43.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        16.668
+      ],
+      "bladeTip": [
+        55.129,
+        15.588
+      ],
+      "grip": [
+        -30.871,
+        30.588
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        14.488
+      ],
+      "bladeTip": [
+        46.675,
+        12.928
+      ],
+      "grip": [
+        -28.325,
+        27.928
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        13.592
+      ],
+      "bladeTip": [
+        69.311,
+        13.592
+      ],
+      "grip": [
+        11.811,
+        25.592
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        34.087
+      ],
+      "bladeTip": [
+        53.529,
+        41.327
+      ],
+      "grip": [
+        -45.471,
+        64.327
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        69.531
+      ],
+      "bladeTip": [
+        30.416,
+        38.971
+      ],
+      "grip": [
+        -23.584,
+        118.971
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        76.072
+      ],
+      "bladeTip": [
+        14.978,
+        39.992
+      ],
+      "grip": [
+        -11.772,
+        137.992
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.965
+      ],
+      "bladeTip": [
+        15.128,
+        27.925
+      ],
+      "grip": [
+        -8.772,
+        126.925
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        65.965
+      ],
+      "bladeTip": [
+        18.228,
+        59.925
+      ],
+      "grip": [
+        -5.772,
+        126.925
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        66.828
+      ],
+      "bladeTip": [
+        16.881,
+        40.748
+      ],
+      "grip": [
+        -4.119,
+        128.748
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        58.856
+      ],
+      "bladeTip": [
+        18.023,
+        51.096
+      ],
+      "grip": [
+        5.123,
+        113.096
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        46.671
+      ],
+      "bladeTip": [
+        28.192,
+        24.871
+      ],
+      "grip": [
+        21.192,
+        89.871
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        42.433
+      ],
+      "bladeTip": [
+        35.026,
+        46.793
+      ],
+      "grip": [
+        16.026,
+        81.793
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        48.235
+      ],
+      "bladeTip": [
+        26.697,
+        25.395
+      ],
+      "grip": [
+        18.697,
+        92.395
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        16.114,
+        40.5
+      ],
+      "grip": [
+        -5.886,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        27.704,
+        50.0
+      ],
+      "grip": [
+        -28.296,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        59.843
+      ],
+      "bladeTip": [
+        23.155,
+        45.563
+      ],
+      "grip": [
+        14.155,
+        114.563
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        47.147
+      ],
+      "bladeTip": [
+        28.155,
+        31.347
+      ],
+      "grip": [
+        19.155,
+        90.347
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        42.632
+      ],
+      "bladeTip": [
+        50.143,
+        52.032
+      ],
+      "grip": [
+        16.143,
+        81.032
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        33.11
+      ],
+      "bladeTip": [
+        44.211,
+        27.87
+      ],
+      "grip": [
+        24.211,
+        62.87
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        23.602
+      ],
+      "bladeTip": [
+        43.528,
+        18.242
+      ],
+      "grip": [
+        14.128,
+        44.242
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        17.705
+      ],
+      "bladeTip": [
+        63.5,
+        16.065
+      ],
+      "grip": [
+        17.5,
+        33.065
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        16.802
+      ],
+      "bladeTip": [
+        50.978,
+        11.702
+      ],
+      "grip": [
+        0.978,
+        31.202
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        17.866,
+        40.0
+      ],
+      "grip": [
+        -5.134,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        15.286,
+        50.5
+      ],
+      "grip": [
+        -5.564,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        25.013,
+        95.5
+      ],
+      "grip": [
+        -6.287,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.08
+      ],
+      "bladeTip": [
+        16.759,
+        42.0
+      ],
+      "grip": [
+        -5.241,
+        129.0
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.295
+      ],
+      "bladeTip": [
+        17.374,
+        40.215
+      ],
+      "grip": [
+        -5.126,
+        129.215
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        67.903
+      ],
+      "bladeTip": [
+        18.45,
+        55.823
+      ],
+      "grip": [
+        8.0,
+        129.823
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        59.192
+      ],
+      "bladeTip": [
+        22.252,
+        41.452
+      ],
+      "grip": [
+        8.502,
+        112.952
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        43.485
+      ],
+      "bladeTip": [
+        26.145,
+        32.325
+      ],
+      "grip": [
+        11.445,
+        83.325
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        38.684
+      ],
+      "bladeTip": [
+        25.297,
+        27.684
+      ],
+      "grip": [
+        13.297,
+        74.684
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.735
+      ],
+      "bladeTip": [
+        24.56,
+        27.895
+      ],
+      "grip": [
+        11.56,
+        67.895
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.255
+      ],
+      "bladeTip": [
+        20.707,
+        29.895
+      ],
+      "grip": [
+        14.707,
+        67.895
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.255
+      ],
+      "bladeTip": [
+        21.189,
+        30.895
+      ],
+      "grip": [
+        12.189,
+        67.895
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.526
+      ],
+      "bladeTip": [
+        23.276,
+        23.166
+      ],
+      "grip": [
+        11.276,
+        68.166
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.526
+      ],
+      "bladeTip": [
+        29.633,
+        29.166
+      ],
+      "grip": [
+        19.633,
+        68.166
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    },
+    {
+      "bladeRoot": [
+        0,
+        35.192
+      ],
+      "bladeTip": [
+        22.991,
+        29.852
+      ],
+      "grip": [
+        11.091,
+        67.352
+      ],
+      "plantedN": -999,
+      "plantedF": -999
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "start": 0,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "stop",
+      "start": 6,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "combat_idle",
+      "start": 9,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "jump_start",
+      "start": 13,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "air_a",
+      "start": 16,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "air_b",
+      "start": 22,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "land",
+      "start": 28,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "hard_land",
+      "start": 31,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "dodge",
+      "start": 35,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "guard",
+      "start": 41,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "backstep",
+      "start": 45,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "parry",
+      "start": 49,
+      "count": 5,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "guard_hit",
+      "start": 54,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "light1",
+      "start": 57,
+      "count": 6,
+      "bounds": [
+        0,
+        0.13,
+        0.27,
+        0.45,
+        0.65,
+        0.82,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "light2",
+      "start": 63,
+      "count": 6,
+      "bounds": [
+        0,
+        0.13,
+        0.27,
+        0.45,
+        0.65,
+        0.82,
+        1
+      ],
+      "stride": 0
+    },
+    {
+      "name": "light3",
+      "start": 69,
+      "count": 7,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "air_attack",
+      "start": 76,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "hurt",
+      "start": 82,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "knockdown",
+      "start": 86,
+      "count": 7,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "getup",
+      "start": 93,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "inspect",
+      "start": 99,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "dead",
+      "start": 105,
+      "count": 8,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "interact",
+      "start": 113,
+      "count": 5,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "crouch",
+      "start": 118,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "crouch_move",
+      "start": 122,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "hover",
+      "start": 0,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "walk",
+      "start": 0,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "run",
+      "start": 0,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "skid",
+      "start": 6,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "rise",
+      "start": 17,
+      "count": 2,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "apex",
+      "start": 19,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "fall",
+      "start": 20,
+      "count": 2,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "block",
+      "start": 41,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "roll",
+      "start": 35,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "backdash",
+      "start": 45,
+      "count": 4,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "dive",
+      "start": 76,
+      "count": 6,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "hang",
+      "start": 25,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "climb",
+      "start": 25,
+      "count": 3,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "heavy",
+      "start": 9,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "spirit",
+      "start": 9,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "shoot",
+      "start": 9,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "heal",
+      "start": 9,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    },
+    {
+      "name": "flip",
+      "start": 9,
+      "count": 1,
+      "bounds": [],
+      "stride": 0
+    }
+  ]
+}

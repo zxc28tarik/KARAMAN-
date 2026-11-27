@@ -12,21 +12,59 @@ namespace KaramaniReborn
         public Camera gameCamera, marginCamera;
         public PixelPipeline pixels;
         public GameHUD hud;
-        public bool menu = true, paused, photoMode, reviewMode, journeyComplete;
+        public bool menu = true, paused, photoMode, reviewMode, journeyComplete, mapView;
         public int selectedZone;
+        // Bölüm kartları (menü): 0-5 bölümler, 6-8 mağaranın üç bölgesi (bölüm 7-9; bölge girişinden başlar)
+        public const int CardCount = 9, CaveZone = 6;
+        public int selectedCard;
         public float chapterTime;
         Transform worldRoot;
         GameAudio audioGame;
         float accumulator, visualClock, cameraVelocity;
+        int cameraRoom = -1;
+        // Odalı bölümlerin kalıcı ilerlemesi (ölen düşmanlar, düşen kayalar, gezilen odalar): ölüp yeniden doğunca korunur, kayda yazılır
+        public RoomProgress roomProgress = new();
+        // Yalnız testler: verilirse bölüm bu oda haritasıyla kurulur (null: bölümün kendi haritası)
+        public RoomMap roomMapOverride;
         InputFrame pendingInput;
         bool initialized;
         SaveData save;
-        [Serializable] public sealed class SaveData { public int version = 1, zone; public float checkpoint = 1.7f; }
+        string saveReadNotice;
+        JourneySaveStore SaveStore => new JourneySaveStore(Application.persistentDataPath,
+            zone => roomMapOverride ?? (zone == CaveZone ? RoomMapData.Cave() : null));
+        // Kayıt. 2. sürüm odalı bölüm için ekler: yol taşının odası ve yüksekliği, ölen düşmanlar, düşen kayalar, gezilen odalar.
+        // Eski (1. sürüm) kayıtta bu alanlar yoktur: oda boş kalır ve bölüm eskisi gibi x'ten yüklenir
+        [Serializable] public sealed class SaveData
+        {
+            public int version = 2, zone; public float checkpoint = 1.7f;
+            public string room = ""; public float checkpointY;
+            // Yolculuk tamamlandı (eski kayıtta yok: false). Devam edince doğrudan tamamlanma ekranı açılır, final yeniden tetiklenmez
+            public bool complete;
+            public string[] killed = Array.Empty<string>(), fallen = Array.Empty<string>(), visited = Array.Empty<string>();
+        }
+        public SaveData CurrentSave => save;
+        public AlmosChapter ActiveAlmos => GetComponent<AlmosChapter>() is AlmosChapter c && c.Active ? c : null;
+        public void PlayAlmos() => AlmosChapter.Open(this);
+        public void AttachGameplayAudio()
+        {
+            if (audioGame != null) world.sound = s => audioGame.Play(s);
+        }
 
         void Awake()
         {
             if (!Application.isPlaying) return;
-            Initialize(false);
+            bool performance = Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-perf") >= 0;
+            bool environmentTrial = Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-almos-art") >= 0;
+            bool almosVerify = Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-almos-verify") >= 0;
+            bool almosChapter = Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-almos-chapter") >= 0;
+            bool chapterVerify = Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-almos-chapter-verify") >= 0;
+            long began = System.Diagnostics.Stopwatch.GetTimestamp();
+            Initialize(performance || environmentTrial || almosVerify || chapterVerify);
+            if (chapterVerify) { gameObject.AddComponent<RuntimeAlmosChapterVerification>().game = this; return; }
+            if (almosChapter) { PlayAlmos(); return; }
+            if (almosVerify) { gameObject.AddComponent<RuntimeAlmosVerification>().game = this; return; }
+            if (environmentTrial) { gameObject.AddComponent<AlmosEnvironmentTrial>().game = this; return; }
+            if (performance) { var audit = gameObject.AddComponent<RuntimePerformance>(); audit.game = this; audit.initialLoadMs = (System.Diagnostics.Stopwatch.GetTimestamp() - began) * 1000.0 / System.Diagnostics.Stopwatch.Frequency; }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "--karamani-verify") >= 0)
                 gameObject.AddComponent<RuntimeVerification>().game = this;
         }
@@ -41,6 +79,7 @@ namespace KaramaniReborn
             gameCamera.backgroundColor = new Color(.007f, .011f, .018f); gameCamera.clearFlags = CameraClearFlags.SolidColor; gameCamera.nearClipPlane = .1f;
             gameCamera.transform.position = new Vector3(4, GameView.GroundCameraY, -10);
             pixels = PixelPipeline.Create(gameCamera, gameCamera.backgroundColor);
+            if (!review) pixels.SetSampling(PlayerPrefs.GetInt("WorldSampling", PixelPipeline.Supersample) == 2 ? 2 : PixelPipeline.Supersample);
             // Clear the complete native window before the fitted gameplay camera draws.
             // Pillarbox/letterbox margins stay black after a resize or fullscreen switch.
             var clearObject = new GameObject("Aspect margin clear", typeof(Camera)); clearObject.transform.SetParent(transform, false);
@@ -49,31 +88,117 @@ namespace KaramaniReborn
             GameView.Fit(gameCamera, review ? GameView.RenderWidth : Screen.width, review ? GameView.RenderHeight : Screen.height);
             if (!review) { cameraObject.AddComponent<AudioListener>(); audioGame = new GameAudio(transform); }
             var events = new GameObject("UI Event System", typeof(EventSystem), typeof(StandaloneInputModule)); events.transform.SetParent(transform, false);
-            save = ReadSave(); selectedZone = Mathf.Clamp(save.zone, 0, 3);
-            LoadZone(selectedZone, false);
+            save = ReadSave(); selectedZone = Mathf.Clamp(save.zone, 0, ZoneDefinition.Count - 1);
+            roomProgress = RoomProgress.From(save.killed, save.fallen, save.visited);
+            if (!LoadZone(selectedZone, false)) { roomMapOverride = null; LoadZone(0, false); }
             hud = new GameHUD(this); hud.Bind(world); hud.SetMenu(true);
+            if (saveReadNotice != null) hud.ShowLoadError(saveReadNotice);
             Debug.Log("KARAMANI_REBORN_READY · Single-piece pixel characters, world and native UI initialized");
         }
 
-        public void LoadZone(int zone, bool playing, float checkpoint = 1.7f)
+        // room: odalı bölümde yol taşının odası (checkpoint = x, checkpointY = y); null ise haritanın başlangıcı
+        public bool LoadZone(int zone, bool playing, float checkpoint = 1.7f, string room = null, float checkpointY = 0)
         {
-            if (worldRoot) { if (Application.isPlaying) Destroy(worldRoot.gameObject); else DestroyImmediate(worldRoot.gameObject); }
+            RoomMap map;
+            try
+            {
+                if (zone < 0 || zone >= ZoneDefinition.Count) throw new RoomMapLoadException("Bölüm", "geçersiz numara " + zone);
+                map = roomMapOverride ?? (zone == CaveZone ? RoomMapData.Cave() : null);
+                if (map != null)
+                {
+                    string target = room ?? map.start;
+                    Vector2 point = room == null ? map.startAt : new Vector2(checkpoint, checkpointY);
+                    if (!RoomMap.Standable(map.Find(target), point)) throw new RoomMapLoadException(target, "güvenli oda girişi bulunamadı.");
+                }
+            }
+            catch (RoomMapLoadException e) { LoadFailed(e); return false; }
+            if (worldRoot)
+            {
+                // Destroy oyuncuda kare sonunda işler; aynı karede yeni alan çizilince eski oyuncu görünmesin.
+                worldRoot.gameObject.SetActive(false);
+                if (Application.isPlaying) Destroy(worldRoot.gameObject); else DestroyImmediate(worldRoot.gameObject);
+            }
             worldRoot = new GameObject("Chapter " + (zone + 1)).transform; worldRoot.SetParent(transform, false);
-            world = new GameWorld(zone, worldRoot, checkpoint); stage = new StageArt(world.zone, worldRoot); pixels?.SetLook(zone);
-            world.sound = s => audioGame?.Play(s); world.checkpointSaved = SaveCheckpoint;
-            selectedZone = zone; menu = !playing; paused = false; photoMode = false; journeyComplete = false; accumulator = 0; cameraVelocity = 0; chapterTime = playing ? 3.2f : 0;
+            world = new GameWorld(zone, worldRoot, checkpoint, map, roomProgress, room, checkpointY); stage = new StageArt(world.zone, worldRoot); pixels?.SetLook(world.zone.artIndex);
+            selectedCard = zone == CaveZone && world.room != null ? CaveZone + world.room.region : zone;
+            world.sound = s => audioGame?.Play(s); world.checkpointSaved = SaveCheckpoint; world.progressChanged = SaveCheckpoint;
+            selectedZone = zone; menu = !playing; paused = false; mapView = false; photoMode = false; journeyComplete = false; accumulator = 0; cameraVelocity = 0; chapterTime = playing ? 3.2f : 0;
             pendingInput = default;
-            gameCamera.transform.position = new Vector3(Mathf.Clamp(checkpoint + 2, 4, 49), GameView.GroundCameraY, -10);
+            // Kısım başlığı (2. kısım): bölüme oynarken girince gösterilir
+            if (playing && !string.IsNullOrEmpty(world.zone.banner)) world.Notify(world.zone.banner);
+            if (world.room != null) TickCamera(0, true);
+            else gameCamera.transform.position = new Vector3(Mathf.Clamp(checkpoint + 2, 4, 49), GameView.GroundCameraY, -10);
             stage.Tick(0, 1, gameCamera.transform.position);
-            if (hud != null) { hud.Bind(world); hud.SetMenu(!playing); hud.SetPause(false); }
+            if (hud != null) { hud.Bind(world); hud.SetMenu(!playing); hud.SetPause(false); hud.SetMap(false); }
+            hud?.ShowLoadError("");
+            return true;
+        }
+
+        void LoadFailed(RoomMapLoadException error)
+        {
+            Debug.LogWarning("Alan yüklenemedi: " + error.Message);
+            if (hud != null) { ReturnToMenu(); hud.ShowLoadError("ALAN AÇILAMADI · Başka bir bölge seçebilirsin."); }
         }
 
         public void PreviewZone(int zone) => LoadZone(zone, false);
-        public void PlaySelected() { LoadZone(selectedZone, true); SaveCheckpoint(); }
-        public void ContinueJourney() => LoadZone(Mathf.Clamp(save.zone, 0, 3), true, Mathf.Clamp(save.checkpoint, 1.7f, 39));
-        public void Respawn() => LoadZone(world.zone.index, true, world.checkpoint);
-        public void ReturnToMenu() { menu = true; paused = false; journeyComplete = false; pendingInput = default; hud.SetMenu(true); hud.SetPause(false); }
-        public void TogglePause() { if (menu || world.player.Dead || journeyComplete) return; paused = !paused; pendingInput = default; hud.SetPause(paused); }
+        public void PreviewCard(int card) => LoadCard(card, false);
+        // Kart: 0-5 bölümün başı; 6-8 mağaranın (bölüm 6) o bölgesinin giriş odası ve noktası
+        public bool LoadCard(int card, bool playing)
+        {
+            try
+            {
+                if (card < 0 || card >= CardCount) throw new RoomMapLoadException("Kart", "geçersiz numara " + card);
+                if (card < CaveZone) return LoadZone(card, playing);
+                var map = roomMapOverride ?? RoomMapData.Cave(); int index = card - CaveZone;
+                if (index >= map.regions.Length) throw new RoomMapLoadException("regions", "kartın bölge girişi yok: " + index);
+                var g = map.regions[index];
+                return LoadZone(CaveZone, playing, g.at.x, g.entry, g.at.y);
+            }
+            catch (RoomMapLoadException e) { LoadFailed(e); return false; }
+        }
+        // Kartın başlığı: bölümün adı ya da mağara bölgesinin adı
+        public static string CardTitle(int card)
+        {
+            try { return card < CaveZone ? ZoneDefinition.Create(card).title : RoomMapData.Cave().regions[card - CaveZone].name; }
+            catch (RoomMapLoadException) { return "MAĞARA · AÇILAMIYOR"; }
+        }
+        // Yeni yolculuk: oda ilerlemesi sıfırdan, seçili karttan
+        public void PlaySelected()
+        {
+            var previous = roomProgress; roomProgress = new RoomProgress();
+            if (LoadCard(selectedCard, true)) SaveCheckpoint(); else roomProgress = previous;
+        }
+        public void ContinueJourney()
+        {
+            LoadFromSave(save);
+            if (!string.IsNullOrEmpty(saveReadNotice)) world.Notify(saveReadNotice);
+        }
+        // Kayıttan devam: odalı kayıtta yol taşının odasına, eski (odasız) kayıtta eskisi gibi bölümün x'ine
+        public void LoadFromSave(SaveData data)
+        {
+            try { data = JourneySaveStore.ForWorld(data, roomMapOverride ?? (data.zone == CaveZone ? RoomMapData.Cave() : null)); }
+            catch (RoomMapLoadException e) { LoadFailed(e); return; }
+            var previous = roomProgress; roomProgress = RoomProgress.From(data.killed, data.fallen, data.visited);
+            int zone = Mathf.Clamp(data.zone, 0, ZoneDefinition.Count - 1);
+            bool loaded = string.IsNullOrEmpty(data.room) ? LoadZone(zone, true, Mathf.Clamp(data.checkpoint, 1.7f, 39)) :
+                LoadZone(zone, true, data.checkpoint, data.room, data.checkpointY);
+            if (!loaded) { roomProgress = previous; return; }
+            save = data;
+            // Tamamlanmış yolculuk: dünya donuk kalır, tamamlanma ekranı açılır (finalin 2 sn'lik sayacı yeniden işlemez)
+            if (data.complete) { journeyComplete = true; hud.ShowComplete(); }
+        }
+        // Ölünce: son dinlenilen yol taşı (odalı bölümde onun odası); öldürülenler ölü, düşen kayalar düşmüş kalır
+        public void Respawn() { if (ActiveAlmos != null) { ActiveAlmos.Respawn(); return; } LoadZone(world.zone.index, true, world.checkpoint, world.checkpointRoom, world.checkpointY); }
+        public void ReturnToMenu() { if (ActiveAlmos != null) { ActiveAlmos.ExitToMenu(); return; } menu = true; paused = false; mapView = false; journeyComplete = false; pendingInput = default; hud.SetMenu(true); hud.SetPause(false); hud.SetMap(false); }
+        public void TogglePause() { if (menu || world.player.Dead || journeyComplete) return; paused = !paused; mapView = false; pendingInput = default; hud.SetPause(paused); hud.SetMap(false); }
+        // Duraklatma menüsündeki harita ekranı (yalnız odalı bölümde): gezilen odalar
+        public void ToggleMap() { if (!paused || world.room == null) return; mapView = !mapView; hud.SetMap(mapView); }
+        public void ToggleQuality()
+        {
+            pixels.SetSampling(pixels.WorldSampling == 2 ? PixelPipeline.Supersample : 2);
+            if (!reviewMode) { PlayerPrefs.SetInt("WorldSampling", pixels.WorldSampling); PlayerPrefs.Save(); }
+            hud.RefreshQuality();
+        }
 
         void Update()
         {
@@ -112,15 +237,16 @@ namespace KaramaniReborn
         public void AdvanceIfRequested()
         {
             if (!world.transitionRequested || journeyComplete) return;
-            if (world.zone.index < 3) { LoadZone(world.zone.index + 1, true); SaveCheckpoint(); }
-            else { journeyComplete = true; hud.ShowComplete(); }
+            if (world.zone.index < ZoneDefinition.Count - 1) { if (LoadZone(world.zone.index + 1, true)) SaveCheckpoint(); }
+            else { journeyComplete = true; hud.ShowComplete(); SaveCheckpoint(); }
         }
 
         public void TickCamera(float dt, bool immediate = false)
         {
+            if (world.room != null) { TickRoomCamera(dt, immediate); return; }
             // Bölümün görünen sınırları: zeminin iki ucu (-7,5 … 60,5): görüş genişliği değişse de kenarların dışı gösterilmez
             float half = GameView.OrthographicSize * GameView.Aspect;
-            float target = Mathf.Clamp(world.player.position.x + world.player.face * 1.2f, -7.5f + half, 60.5f - half);
+            float target = Mathf.Clamp(world.player.position.x + world.player.face * 1.2f, world.zone.cameraMinX + half, world.zone.cameraMaxX - half);
             Vector3 p = gameCamera.transform.position;
             p.x = immediate ? target : Mathf.SmoothDamp(p.x, target, ref cameraVelocity, .22f, 35, dt);
             float targetY = GameView.GroundCameraY + Mathf.Clamp((world.player.position.y - world.zone.floor - .4f) * .28f, 0, .75f);
@@ -134,6 +260,27 @@ namespace KaramaniReborn
             gameCamera.orthographicSize = GameView.OrthographicSize * (1 - (photoMode ? 0 : world.effects.zoomPunch));
             if (!reviewMode) GameView.Fit(gameCamera, Screen.width, Screen.height);
         }
+
+        // Odada kamera iki eksende de oyuncuyu izler ve odanın sınırları içinde kalır (1x1 oda tam bir ekran: kamera sabit).
+        // Oda değişince bir kerede yerine geçer. Oyuncu ekranın alttan ~%25'inde (doğrusal bölümlerdeki gibi)
+        void TickRoomCamera(float dt, bool immediate)
+        {
+            var b = world.room.bounds; float hw = GameView.OrthographicSize * GameView.Aspect, hh = GameView.OrthographicSize;
+            bool snap = immediate || cameraRoom != world.roomVersion; cameraRoom = world.roomVersion;
+            var pl = world.player; Vector3 p = gameCamera.transform.position;
+            float tx = InRoom(pl.position.x + pl.face * 1.2f, b.xMin, b.xMax, hw), ty = InRoom(pl.position.y + GameView.RoomCameraLift, b.yMin, b.yMax, hh);
+            if (snap) cameraVelocity = 0;
+            p.x = snap ? tx : Mathf.SmoothDamp(p.x, tx, ref cameraVelocity, .22f, 35, dt);
+            p.y = snap ? ty : Mathf.Lerp(p.y, ty, 1 - Mathf.Exp(-dt * 6));
+            float shake = photoMode ? 0 : world.effects.cameraShake;
+            Vector2 kick = world.effects.shakeDirection, side = new Vector2(-kick.y, kick.x);
+            Vector2 offset = kick * Mathf.Sin(visualClock * 58) * shake + side * Mathf.Cos(visualClock * 91) * shake * .35f;
+            p.x = InRoom(p.x + offset.x, b.xMin, b.xMax, hw); p.y = InRoom(p.y + offset.y, b.yMin, b.yMax, hh);
+            gameCamera.transform.position = p;
+            gameCamera.orthographicSize = GameView.OrthographicSize * (1 - (photoMode ? 0 : world.effects.zoomPunch));
+            if (!reviewMode) GameView.Fit(gameCamera, Screen.width, Screen.height);
+        }
+        static float InRoom(float v, float lo, float hi, float half) => hi - lo <= 2 * half + .0001f ? (lo + hi) * .5f : Mathf.Clamp(v, lo + half, hi - half);
 
         // Duraksama anında vurulan karakter yerinde titrer; duraksama bitince eski konumuna döner
         Actor jitterActor; Vector3 jitterBase;
@@ -153,21 +300,43 @@ namespace KaramaniReborn
             jitterActor = null;
         }
 
-        void OnApplicationFocus(bool focused) { if (!focused && initialized && !menu && !paused && !reviewMode) { paused = true; hud.SetPause(true); } }
+        // Elle duraklatmayla aynı kurallar: bitiş/ölüm ekranını örtme; odağa dönünce kendiliğinden devam etme.
+        void OnApplicationFocus(bool focused) { if (!focused && initialized && !paused && (!reviewMode || ActiveAlmos != null)) TogglePause(); }
         void SaveCheckpoint()
         {
-            save = new SaveData { zone = world.zone.index, checkpoint = world.checkpoint };
+            var rp = world.progress ?? roomProgress;
+            save = new SaveData { zone = world.zone.index, checkpoint = world.checkpoint, room = world.checkpointRoom ?? "", checkpointY = world.checkpointY,
+                killed = new System.Collections.Generic.List<string>(rp.killed).ToArray(), fallen = new System.Collections.Generic.List<string>(rp.fallen).ToArray(),
+                visited = new System.Collections.Generic.List<string>(rp.visited).ToArray(), complete = journeyComplete };
             if (reviewMode) return;
-            try { Directory.CreateDirectory(Application.persistentDataPath); File.WriteAllText(Path.Combine(Application.persistentDataPath, "journey.json"), JsonUtility.ToJson(save, true)); }
-            catch (Exception e) { Debug.LogWarning("Save unavailable: " + e.Message); }
+            try { SaveStore.Write(save); }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Kayıt yazılamadı; önceki dosyalar korundu: " + e.Message);
+                world.Notify(e is SaveVersionException ? "KAYIT UYUMSUZ · Daha yeni sürüme ait dosya korundu." :
+                    "KAYIT YAZILAMADI · Önceki kaydın korundu.");
+            }
         }
         SaveData ReadSave()
         {
             if (reviewMode) return new SaveData();
-            try { string path = Path.Combine(Application.persistentDataPath, "journey.json"); if (File.Exists(path)) return JsonUtility.FromJson<SaveData>(File.ReadAllText(path)) ?? new SaveData(); }
-            catch (Exception e) { Debug.LogWarning("Save could not be loaded: " + e.Message); }
+            try
+            {
+                var data = SaveStore.Read(out saveReadNotice);
+                if (saveReadNotice != null) Debug.LogWarning(saveReadNotice);
+                return data;
+            }
+            catch (Exception e)
+            {
+                saveReadNotice = e is RoomMapLoadException ? "MAĞARA AÇILAMADI · Kayıt dosyan korundu." :
+                    e is SaveVersionException ? "KAYIT UYUMSUZ · Daha yeni sürüme ait dosya korundu." :
+                    "KAYIT AÇILAMADI · Eski dosyalar korundu.";
+                Debug.LogWarning("Kayıt okunamadı: " + e.Message);
+            }
             return new SaveData();
         }
+        // Kayıt metni: eksik alanlar (eski kayıt) boş kalır
+        public static SaveData ParseSave(string json) => JourneySaveStore.Parse(json);
     }
 
     public sealed class GameAudio
@@ -197,7 +366,7 @@ namespace KaramaniReborn
         static float[] Synthesize(string key, int rate)
         {
             var rng = new System.Random(key.GetHashCode());
-            float duration = key switch { "shrine" => .9f, "spirit" => .6f, "heal" => .5f, "parry" => .7f, "shot" => .5f, "block" => .35f, "heavyhit" => .32f, "heavy" => .26f, "swing" => .2f, "hit" => .2f,
+            float duration = key switch { "rustle" => .5f, "shrine" => .9f, "spirit" => .6f, "heal" => .5f, "parry" => .7f, "shot" => .5f, "block" => .35f, "heavyhit" => .32f, "heavy" => .26f, "swing" => .2f, "hit" => .2f,
                 "execute" => .7f, "skid" => .28f, "climb" => .3f, "land" => .2f, "grab" => .12f, "step" => .1f, _ => .16f };
             var data = new float[(int)(rate * duration)];
             float low = 0, low2 = 0, phase = 0, peak = .0001f;
@@ -260,6 +429,16 @@ namespace KaramaniReborn
                         low = Mathf.Lerp(low, noise, .5f);
                         v = low * Mathf.Exp(-t * 40);
                         break;
+                    case "rustle":
+                    {
+                        // Hışırtı: yaprak ve kürk sürtünmesi, üç kısa kabarma ve kuru çıtırtılar; alçak, boğuk
+                        float swell = 0;
+                        for (int k = 0; k < 3; k++) swell = Mathf.Max(swell, Mathf.Exp(-Mathf.Pow((u - (.12f + k * .3f)) * 7, 2)));
+                        low = Mathf.Lerp(low, noise, .18f);
+                        float crackle = rng.NextDouble() > .985 ? noise : 0;
+                        v = (low * 1.4f + crackle * .5f) * swell * .6f;
+                        break;
+                    }
                     case "shot":
                         low = Mathf.Lerp(low, noise, .35f); phase += 58f / rate;
                         v = low * Mathf.Exp(-t * 9) * .9f + Mathf.Sin(2 * Mathf.PI * phase) * Mathf.Exp(-t * 10) * .7f;
